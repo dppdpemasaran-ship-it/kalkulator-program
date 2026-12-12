@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Perhitungan Program (PREU, NDP, OOC, KPB) &amp; Unit Cost</title>
+  <meta name="description" content="Aplikasi web siap pakai untuk perhitungan honor dosen non-rutin, direct cost, pembulatan harga + PPN 11%, dan bagi hasil untuk program PREU, NDP, OOC, dan KPB." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230f4c5c'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='14'%3EUI%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">CALC</div>
+          <div class="brand-title-wrap">
+            <div class="brand-title-line">
+              <h1 class="brand-title">Kalkulator Keuangan Program Pembelajaran</h1>
+              <span id="mode-badge" class="badge badge-ok">Mode: Terkoreksi</span>
+            </div>
+            <p class="brand-sub">PREU · NDP · OOC · KPB — Tarif Honor Kredit/Non-Kredit, Direct Cost, Harga Diajukan + PPN 11%, &amp; Unit Cost</p>
+          </div>
+        </div>
+
+        <div class="actions-bar no-print">
+          <div class="segmented" role="group" aria-label="Pilih mode rumus">
+            <button id="btn-mode-corrected" type="button" class="segmented-btn active">Terkoreksi</button>
+            <button id="btn-mode-excel" type="button" class="segmented-btn">Excel Asli</button>
+          </div>
+
+          <button id="btn-open-summary-all" type="button" class="btn">
+            Rekap 4 Program
+          </button>
+
+          <button id="btn-open-audit" type="button" class="btn btn-warning">
+            Audit Rumus (3)
+          </button>
+
+          <div class="dropdown">
+            <button id="btn-export-menu" type="button" class="btn btn-primary" aria-expanded="false">
+              Ekspor &amp; Data ▾
+            </button>
+            <div id="export-menu" class="dropdown-menu" role="menu">
+              <button id="btn-export-excel" type="button" class="dropdown-item" role="menuitem">
+                <span>Unduh Excel (Semua Program)</span><small>.xls</small>
+              </button>
+              <button id="btn-export-csv" type="button" class="dropdown-item" role="menuitem">
+                <span>Unduh Program Aktif</span><small>.csv</small>
+              </button>
+              <button id="btn-print-pdf" type="button" class="dropdown-item" role="menuitem">
+                <span>Cetak / Simpan PDF</span><small>Print</small>
+              </button>
+              <div class="dropdown-sep"></div>
+              <button id="btn-export-json" type="button" class="dropdown-item" role="menuitem">
+                <span>Simpan Backup Data</span><small>.json</small>
+              </button>
+              <button id="btn-import-json" type="button" class="dropdown-item" role="menuitem">
+                <span>Muat Backup Data</span><small>.json</small>
+              </button>
+              <div class="dropdown-sep"></div>
+              <button id="btn-reset" type="button" class="dropdown-item text-danger" role="menuitem">
+                <span>Reset ke Data Awal Excel</span><small>Default</small>
+              </button>
+            </div>
+            <input id="input-import-json" type="file" accept=".json,application/json" style="display:none" />
+          </div>
+
+          <button id="btn-theme" type="button" class="btn btn-icon" title="Ganti tema terang/gelap" aria-label="Ganti tema">
+            <span id="theme-icon">☾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Main Sheet Tabs -->
+      <nav class="tabs-nav no-print" role="tablist" aria-label="Sheet Perhitungan">
+        <button class="tab-btn" role="tab" data-tab="program" aria-selected="true">
+          <span class="tab-num">1</span> Perhitungan Program (PREU / NDP / OOC / KPB)
+        </button>
+        <button class="tab-btn" role="tab" data-tab="unitcost" aria-selected="false">
+          <span class="tab-num">2</span> Unit Cost OOC
+        </button>
+        <button class="tab-btn" role="tab" data-tab="operasional" aria-selected="false">
+          <span class="tab-num">3</span> Kegiatan Operasional (BCD)
+        </button>
+        <button class="tab-btn" role="tab" data-tab="biayauser" aria-selected="false">
+          <span class="tab-num">4</span> Biaya User (Lisensi &amp; ISP)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: PERHITUNGAN 4 PROGRAM (PREU, NDP, OOC, KPB)                  -->
+    <!-- =================================================================== -->
+    <section id="panel-program" class="panel">
+
+      <!-- Program Selector (4 Programs) -->
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h2 class="card-title">Pilih Program yang Akan Dihitung</h2>
+            <p class="card-desc">Setiap program memiliki daftar course, direct cost, rasio bagi hasil, dan rekapitulasi terpisah.</p>
+          </div>
+          <button id="btn-toggle-add-form" type="button" class="btn btn-primary no-print">
+            + Hitung &amp; Tambah Course Baru
+          </button>
+        </div>
+        <div id="program-switcher" class="program-switcher-grid"></div>
+
+        <!-- Reference Tariff Scheme Strip -->
+        <div class="tariff-strip" style="margin-top:12px;">
+          <div class="tariff-chip">
+            <div>
+              <div class="tariff-chip-title">Kredit — Instructor-Led</div>
+              <div class="tariff-chip-sub">Baru / Rerun · Honor non-rutin dosen</div>
+            </div>
+            <div class="tariff-chip-rate">Rp 500.000 / SKS</div>
+          </div>
+          <div class="tariff-chip">
+            <div>
+              <div class="tariff-chip-title">Non-Kredit — Instructor-Led</div>
+              <div class="tariff-chip-sub">Baru / Rerun · Honor non-rutin dosen</div>
+            </div>
+            <div class="tariff-chip-rate">Rp 11.111 / Jam</div>
+          </div>
+          <div class="tariff-chip">
+            <div>
+              <div class="tariff-chip-title">Non-Kredit — Self-Paced</div>
+              <div class="tariff-chip-sub">Baru / Rerun · Honor non-rutin dosen</div>
+            </div>
+            <div class="tariff-chip-rate">Rp 5.556 / Jam</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Quick Add / Calculator Form -->
+      <div id="quick-add-card" class="card card-pad no-print" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <div>
+            <h3 class="card-title">Form Tambah &amp; Simulasi Course (<span id="qa-program-label">PREU</span>)</h3>
+            <p class="card-desc">Pilih skema kredit/non-kredit, masukkan harga diajukan &amp; direct cost (Rp), lalu lihat hasil perhitungan sebelum disimpan.</p>
+          </div>
+          <button id="btn-close-add-form" type="button" class="btn">Tutup</button>
+        </div>
+        <div class="add-form-grid">
+          <div class="form-field span-2">
+            <label for="qa-name">Nama Course / Mata Kuliah</label>
+            <input id="qa-name" type="text" class="form-control" placeholder="Contoh: Pengantar Analisis Data" />
+          </div>
+          <div class="form-field">
+            <label for="qa-funding">Skema Pendanaan</label>
+            <select id="qa-funding" class="form-control">
+              <option value="paui">Pendanaan PAUI (70 / 20 / 10)</option>
+              <option value="fs">Pendanaan F/S (50 / 20 / 30)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="qa-status">Status Course</label>
+            <select id="qa-status" class="form-control">
+              <option value="Baru">Baru</option>
+              <option value="Rerun">Rerun</option>
+            </select>
+          </div>
+
+          <div class="form-field span-2">
+            <label for="qa-scheme">Jenis Program &amp; Tarif Honor Non-Rutin Dosen</label>
+            <select id="qa-scheme" class="form-control">
+              <option value="kredit_il">Kredit — Instructor-Led (Rp 500.000 / SKS)</option>
+              <option value="nonkredit_il">Non-Kredit — Instructor-Led (Rp 11.111 / Jam)</option>
+              <option value="nonkredit_sp">Non-Kredit — Self-Paced (Rp 5.556 / Jam)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="qa-duration">Lama Pembelajaran (<span id="qa-unit-label">SKS</span>)</label>
+            <input id="qa-duration" type="number" min="0" step="1" value="2" class="form-control mono" />
+          </div>
+          <div class="form-field">
+            <label for="qa-peserta">Jumlah Peserta</label>
+            <input id="qa-peserta" type="number" min="0" step="1" value="30" class="form-control mono" />
+          </div>
+
+          <div class="form-field">
+            <label for="qa-proposed-price">Harga yang Diajukan (Rp)</label>
+            <input id="qa-proposed-price" type="number" min="0" step="10000" value="250000" class="form-control mono" />
+          </div>
+          <div class="form-field">
+            <label for="qa-direct-preset">Preset Direct Cost (Opsional)</label>
+            <select id="qa-direct-preset" class="form-control"></select>
+          </div>
+          <div class="form-field span-2">
+            <label for="qa-direct-cost">Direct Cost (Rp) — dapat diisi nominal berapapun</label>
+            <input id="qa-direct-cost" type="number" min="0" step="10000" value="2044167" class="form-control mono" />
+          </div>
+        </div>
+
+        <div class="form-preview-bar">
+          <div class="preview-metrics">
+            <div class="preview-metric"><span>PPN 11%</span><strong id="qa-prev-ppn">Rp 0</strong></div>
+            <div class="preview-metric"><span>Harga Course (Bulat)</span><strong id="qa-prev-course-price" class="text-brand">Rp 0</strong></div>
+            <div class="preview-metric"><span>Omzet</span><strong id="qa-prev-omzet">Rp 0</strong></div>
+            <div class="preview-metric"><span>Honor Dosen</span><strong id="qa-prev-honor">Rp 0</strong></div>
+            <div class="preview-metric"><span>Netto</span><strong id="qa-prev-netto">Rp 0</strong></div>
+            <div class="preview-metric"><span>BEP Minimal</span><strong id="qa-prev-bep">0 peserta</strong></div>
+          </div>
+          <button id="btn-submit-add-course" type="button" class="btn btn-primary">
+            Simpan ke Tabel Program
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip for Active Program -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Omzet (<span data-active-prog-code>PREU</span>)</div>
+          <div id="kpi-omzet" class="kpi-value">Rp 0</div>
+          <div id="kpi-omzet-sub" class="kpi-sub tabular">0 peserta · 0 kursus</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Total Direct Cost (<span data-active-prog-code>PREU</span>)</div>
+          <div id="kpi-direct-cost" class="kpi-value">Rp 0</div>
+          <div id="kpi-netto-sub" class="kpi-sub tabular">Total Netto: Rp 0</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Total Bagi Hasil UI</div>
+          <div id="kpi-ui" class="kpi-value success">Rp 0</div>
+          <div class="kpi-sub">Bagian Universitas Indonesia (PAUI + F/S)</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Perlu Dibayarkan (Honor + Pencipta + F/S)</div>
+          <div id="kpi-payable" class="kpi-value brand">Rp 0</div>
+          <div id="kpi-payable-sub" class="kpi-sub tabular">Honor Rp 0 · Bagi Hasil Rp 0</div>
+        </article>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="card card-pad">
+          <h2 class="card-title">Distribusi Keuangan (<span data-active-prog-code>PREU</span>)</h2>
+          <p class="card-desc">Proporsi Bagi Hasil UI, Pencipta, F/S, dan Honor Dosen terbayar</p>
+          <div id="chart-distribution" style="margin-top: 14px;"></div>
+        </div>
+        <div class="card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h2 class="card-title">Netto per Course (<span data-active-prog-code>PREU</span>)</h2>
+              <p class="card-desc">Warna merah menandakan defisit netto atau omzet belum menutup honor dosen</p>
+            </div>
+            <div style="display:flex;gap:12px;font-size:12px;color:var(--text-muted);">
+              <span><span class="legend-dot" style="display:inline-block;background:var(--chart-1);margin-right:4px;"></span>PAUI</span>
+              <span><span class="legend-dot" style="display:inline-block;background:var(--chart-2);margin-right:4px;"></span>F/S</span>
+              <span><span class="legend-dot" style="display:inline-block;background:var(--danger);margin-right:4px;"></span>Defisit</span>
+            </div>
+          </div>
+          <div id="chart-courses" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Filter & Rounding Toolbar -->
+      <div class="toolbar no-print">
+        <div class="toolbar-group">
+          <input id="course-search" type="search" class="search-input" placeholder="Cari nama course..." aria-label="Cari course" />
+          <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+          <button type="button" class="filter-pill" data-filter="Baru">Baru</button>
+          <button type="button" class="filter-pill" data-filter="Rerun">Rerun</button>
+          <button type="button" class="filter-pill" data-filter="kredit">Kredit</button>
+          <button type="button" class="filter-pill" data-filter="nonkredit">Non-Kredit</button>
+          <button type="button" class="filter-pill" data-filter="deficit">Defisit / &lt; BEP</button>
+        </div>
+        <div class="toolbar-group">
+          <label style="font-size:12px;color:var(--text-secondary);font-weight:600;" for="rounding-rule">Pembulatan Harga Course:</label>
+          <select id="rounding-rule" class="select-compact">
+            <option value="ceil_50000">Ke atas kelipatan Rp 50.000 (Sesuai Excel)</option>
+            <option value="ceil_10000">Ke atas kelipatan Rp 10.000</option>
+            <option value="ceil_5000">Ke atas kelipatan Rp 5.000</option>
+            <option value="ceil_1000">Ke atas kelipatan Rp 1.000</option>
+            <option value="round_1000">Terdekat kelipatan Rp 1.000</option>
+            <option value="exact">Tanpa pembulatan (eksak)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Table 1: Pendanaan PAUI -->
+      <div class="card" style="overflow:hidden;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. <span data-active-prog-name>PREU</span> — Pendanaan PAUI</h2>
+            <p class="card-desc">Pilih skema Kredit/Non-Kredit (tarif otomatis), masukkan <strong>Harga Diajukan</strong> (otomatis + PPN 11% &amp; dibulatkan) dan nominal <strong>Direct Cost (Rp)</strong> sebelum perhitungan.</p>
+          </div>
+          <div class="toolbar-group">
+            <div class="split-box">
+              <strong>Bagi Hasil:</strong>
+              <label>UI <input id="split-paui-ui" type="number" step="1" min="0" max="100" class="inline-num" />%</label>
+              <label>Pencipta <input id="split-paui-creator" type="number" step="1" min="0" max="100" class="inline-num" />%</label>
+              <label>F/S <input id="split-paui-fs" type="number" step="1" min="0" max="100" class="inline-num" />%</label>
+              <span id="split-paui-sum" class="mono" style="font-weight:700;">= 100%</span>
+            </div>
+            <button id="btn-add-paui" type="button" class="btn btn-primary no-print">+ Baris PAUI</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="fin-table wide">
+            <thead>
+              <tr>
+                <th class="center" style="width:40px;">No</th>
+                <th class="left" style="min-width:235px;">Nama Course / Pembelajaran</th>
+                <th class="left" style="width:172px;">Jenis &amp; Skema Tarif</th>
+                <th class="left" style="width:82px;">Status</th>
+                <th style="width:98px;">Tarif Honor (a)</th>
+                <th style="width:76px;">Peserta (b)</th>
+                <th style="width:90px;">Lama (c)</th>
+                <th style="width:106px;">Harga Diajukan</th>
+                <th style="width:96px;">PPN 11% (f)</th>
+                <th style="width:126px;">Harga Course (d)</th>
+                <th style="width:120px;">Direct Cost (Rp) (e)</th>
+                <th style="width:120px;">Omzet (b×d)</th>
+                <th style="width:112px;">Honor Dosen</th>
+                <th style="width:120px;">Netto</th>
+                <th class="center" style="width:80px;">BEP</th>
+                <th id="th-paui-ui" style="width:112px;">UI (70%)</th>
+                <th id="th-paui-creator" style="width:108px;">Pencipta (20%)</th>
+                <th id="th-paui-fs" style="width:104px;">F/S (10%)</th>
+                <th class="center no-print" style="width:36px;"></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-paui"></tbody>
+            <tfoot id="tfoot-paui"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: Pendanaan F/S -->
+      <div class="card" style="overflow:hidden;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. <span data-active-prog-name>PREU</span> — Pendanaan F/S</h2>
+            <p class="card-desc">Masukkan nominal Direct Cost (Rp) sesuai skema pendanaan F/S (default Rp 377.500 dari Aktivitas BCD 2026 atau isi nominal manual).</p>
+          </div>
+          <div class="toolbar-group">
+            <div class="split-box">
+              <strong>Bagi Hasil:</strong>
+              <label>UI <input id="split-fs-ui" type="number" step="1" min="0" max="100" class="inline-num" />%</label>
+              <label>Pencipta <input id="split-fs-creator" type="number" step="1" min="0" max="100" class="inline-num" />%</label>
+              <label>F/S <input id="split-fs-fs" type="number" step="1" min="0" max="100" class="inline-num" />%</label>
+              <span id="split-fs-sum" class="mono" style="font-weight:700;">= 100%</span>
+            </div>
+            <button id="btn-add-fs" type="button" class="btn btn-primary no-print">+ Baris F/S</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="fin-table wide">
+            <thead>
+              <tr>
+                <th class="center" style="width:40px;">No</th>
+                <th class="left" style="min-width:235px;">Nama Course / Pembelajaran</th>
+                <th class="left" style="width:172px;">Jenis &amp; Skema Tarif</th>
+                <th class="left" style="width:82px;">Status</th>
+                <th style="width:98px;">Tarif Honor (a)</th>
+                <th style="width:76px;">Peserta (b)</th>
+                <th style="width:90px;">Lama (c)</th>
+                <th style="width:106px;">Harga Diajukan</th>
+                <th style="width:96px;">PPN 11% (f)</th>
+                <th style="width:126px;">Harga Course (d)</th>
+                <th style="width:120px;">Direct Cost (Rp) (e)</th>
+                <th style="width:120px;">Omzet (b×d)</th>
+                <th style="width:112px;">Honor Dosen</th>
+                <th style="width:120px;">Netto</th>
+                <th class="center" style="width:80px;">BEP</th>
+                <th id="th-fs-ui" style="width:112px;">UI (50%)</th>
+                <th id="th-fs-creator" style="width:108px;">Pencipta (20%)</th>
+                <th id="th-fs-fs" style="width:104px;">F/S (30%)</th>
+                <th class="center no-print" style="width:36px;"></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-fs"></tbody>
+            <tfoot id="tfoot-fs"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Rekapitulasi Pembayaran -->
+      <div class="card card-pad">
+        <div style="margin-bottom: 12px;">
+          <h2 class="card-title">Rekapitulasi Pembayaran &amp; Bagi Hasil — <span data-active-prog-name>PREU</span></h2>
+          <p id="rekap-mode-note" class="card-desc"></p>
+        </div>
+        <div class="rekap-grid">
+          <div class="table-wrap">
+            <table class="fin-table">
+              <tbody>
+                <tr>
+                  <td class="left text-muted">Honor Dosen Non-Rutin (terbayar / positif)</td>
+                  <td id="rekap-honor" class="mono" style="font-weight:600;">Rp 0</td>
+                </tr>
+                <tr>
+                  <td class="left text-muted">Bagi Hasil UI</td>
+                  <td id="rekap-ui" class="mono" style="font-weight:600;">Rp 0</td>
+                </tr>
+                <tr>
+                  <td class="left text-muted">Bagi Hasil Pencipta</td>
+                  <td id="rekap-creator" class="mono" style="font-weight:600;">Rp 0</td>
+                </tr>
+                <tr>
+                  <td class="left text-muted">Bagi Hasil F/S</td>
+                  <td id="rekap-fs" class="mono" style="font-weight:600;">Rp 0</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td class="left">Total Distribusi</td>
+                  <td id="rekap-total" class="mono">Rp 0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="rekap-highlight">
+            <div class="rekap-stat">
+              <span style="font-size:12px;color:var(--text-secondary);">Yang Perlu Dibayarkan (Honor + Pencipta + F/S)</span>
+              <span id="rekap-payable" class="mono text-brand" style="font-size:18px;">Rp 0</span>
+            </div>
+            <div class="rekap-stat">
+              <span style="font-size:12px;color:var(--text-secondary);">Subtotal Bagi Hasil Pencipta + F/S</span>
+              <span id="rekap-creator-fs" class="mono" style="font-size:14px;font-weight:700;">Rp 0</span>
+            </div>
+            <div class="rekap-stat">
+              <span style="font-size:12px;color:var(--text-secondary);">Course Defisit / Honor Belum Tertutup</span>
+              <span id="rekap-deficit-count" class="badge badge-danger">0 kursus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: UNIT COST OOC                                                -->
+    <!-- =================================================================== -->
+    <section id="panel-unitcost" class="panel hidden">
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+          <div>
+            <h2 class="card-title">Asumsi Skenario Peserta &amp; Margin Profit OOC</h2>
+            <p class="card-desc">Lisensi &amp; ISP otomatis terhubung dari Tab 4, dan Aktivitas B, C, D terhubung dari Tab 3. Nilai Direct Cost ini juga tersedia sebagai preset di Tab 1.</p>
+          </div>
+          <div class="toolbar-group">
+            <div class="split-box">
+              <strong>Peserta/Thn:</strong>
+              <label>Konservatif <input id="uc-scen-0" type="number" min="1" class="inline-num" /></label>
+              <label>Moderat <input id="uc-scen-1" type="number" min="1" class="inline-num" /></label>
+              <label>Optimistis <input id="uc-scen-2" type="number" min="1" class="inline-num" /></label>
+            </div>
+            <div class="split-box">
+              <strong>Profit:</strong>
+              <label>+<input id="uc-margin-0" type="number" min="0" max="500" class="inline-num" />%</label>
+              <label>+<input id="uc-margin-1" type="number" min="0" max="500" class="inline-num" />%</label>
+              <label>+<input id="uc-margin-2" type="number" min="0" max="500" class="inline-num" />%</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <h3 class="card-title">Simulasi Cepat Harga Jual Berdasarkan Target Peserta</h3>
+            <p class="card-desc">Geser slider untuk mensimulasikan cost per peserta dan estimasi harga jual secara instan.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <input id="uc-sim-slider" type="range" min="5" max="300" step="5" value="50" style="width:200px;accent-color:var(--brand);" />
+            <span id="uc-sim-label" class="badge badge-neutral mono" style="font-size:13px;padding:5px 10px;">50 peserta</span>
+          </div>
+        </div>
+        <div id="uc-sim-cards" class="sim-grid"></div>
+      </div>
+
+      <div id="uc-programs-container" style="display:flex;flex-direction:column;gap:16px;"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: KEGIATAN OPERASIONAL (DIRECT LABOR BCD)                      -->
+    <!-- =================================================================== -->
+    <section id="panel-operasional" class="panel hidden">
+      <div class="card card-pad">
+        <h2 class="card-title" style="margin-bottom:12px;">Parameter Tarif Direct Labor Staf</h2>
+        <div class="op-params-grid">
+          <div class="param-box">
+            <label for="op-salary">Gaji Rata-rata Staf / Bulan (Rp)</label>
+            <input id="op-salary" type="number" step="100000" min="0" class="param-input" />
+          </div>
+          <div class="param-box">
+            <label for="op-hours-day">Jam Kerja / Hari</label>
+            <input id="op-hours-day" type="number" step="1" min="1" max="24" class="param-input" />
+          </div>
+          <div class="param-box">
+            <label for="op-days-month">Hari Kerja / Bulan</label>
+            <input id="op-days-month" type="number" step="1" min="1" max="31" class="param-input" />
+          </div>
+          <div class="param-box" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <span style="font-size:12px;color:var(--text-muted);">Tarif per Jam (Otomatis)</span>
+            <div id="op-hourly-rate" class="mono text-brand" style="font-size:20px;">Rp 37.500</div>
+            <div id="op-monthly-hours" class="tabular" style="font-size:12px;color:var(--text-muted);">160 jam kerja/bulan</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="op-programs-grid" class="op-cards-grid"></div>
+
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <h3 class="card-title">Rincian Definisi Aktivitas B, C, dan D</h3>
+          <span style="font-size:12px;color:var(--text-muted);">Catatan: Tidak harus timesheet real-time, estimasi manajerial diperbolehkan.</span>
+        </div>
+        <div class="ref-grid">
+          <div class="ref-box">
+            <h4>B — Biaya Maintenance &amp; Update Minor</h4>
+            <ol>
+              <li>Update materi ringan (data, regulasi, contoh soal, tahun)</li>
+              <li>Perbaikan tautan (link)</li>
+            </ol>
+          </div>
+          <div class="ref-box">
+            <h4>C — Biaya Quality Control &amp; Akademik</h4>
+            <ol>
+              <li>Review konten berkala</li>
+              <li>Audit mutu pembelajaran</li>
+              <li>Penyesuaian ke standar yang ditentukan (OBE, MBKM)</li>
+            </ol>
+          </div>
+          <div class="ref-box">
+            <h4>D — Biaya Administrasi &amp; Operasional Kursus</h4>
+            <ol>
+              <li>Pengelolaan akun peserta</li>
+              <li>Sertifikat digital</li>
+              <li>Helpdesk / support peserta</li>
+              <li>Monitoring aktivitas</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: BIAYA USER (LISENSI & ISP)                                   -->
+    <!-- =================================================================== -->
+    <section id="panel-biayauser" class="panel hidden">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Harga Lisensi / User</div>
+          <div id="bu-kpi-license" class="kpi-value">Rp 0</div>
+          <div class="kpi-sub">Akumulasi biaya per lisensi</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Total Biaya ISP / SSO</div>
+          <div id="bu-kpi-isp" class="kpi-value">Rp 0</div>
+          <div class="kpi-sub">Dibagi total mahasiswa + pegawai</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Total Biaya per SSO (G16)</div>
+          <div id="bu-kpi-total-sso" class="kpi-value brand">Rp 0</div>
+          <div class="kpi-sub">Otomatis dipakai di sheet Unit Cost OOC</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Total Biaya Staf DPPD</div>
+          <div id="bu-kpi-dppd" class="kpi-value success">Rp 0</div>
+          <div id="bu-kpi-dppd-sub" class="kpi-sub">Untuk 27 staf DPPD</div>
+        </article>
+      </div>
+
+      <div class="card" style="overflow:hidden;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Biaya Lisensi Perangkat Lunak</h2>
+            <p class="card-desc">Harga/Lisensi = Harga Total ÷ (Jumlah Lisensi + Free Lisensi)</p>
+          </div>
+          <button id="btn-add-license" type="button" class="btn btn-primary no-print">+ Tambah Lisensi</button>
+        </div>
+        <div class="table-wrap">
+          <table class="fin-table medium">
+            <thead>
+              <tr>
+                <th class="left">Nama Lisensi</th>
+                <th style="width:175px;">Harga Total (Rp)</th>
+                <th style="width:125px;">Jumlah Lisensi</th>
+                <th style="width:125px;">Free Lisensi</th>
+                <th style="width:125px;">Lisensi Total</th>
+                <th style="width:155px;">Harga / Lisensi</th>
+                <th class="center no-print" style="width:40px;"></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-licenses"></tbody>
+            <tfoot id="tfoot-licenses"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="overflow:hidden;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Biaya ISP (Internet Service Provider)</h2>
+            <p class="card-desc">Biaya per SSO = Harga Total ÷ (Jumlah Mahasiswa Aktif + Jumlah Pegawai Aktif)</p>
+          </div>
+          <button id="btn-add-isp" type="button" class="btn btn-primary no-print">+ Tambah ISP</button>
+        </div>
+        <div class="table-wrap">
+          <table class="fin-table medium">
+            <thead>
+              <tr>
+                <th class="left">Nama ISP</th>
+                <th style="width:175px;">Harga Total (Rp)</th>
+                <th style="width:140px;">Mahasiswa Aktif</th>
+                <th style="width:125px;">Pegawai Aktif</th>
+                <th style="width:125px;">Total User</th>
+                <th style="width:155px;">Biaya / SSO</th>
+                <th class="center no-print" style="width:40px;"></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-isps"></tbody>
+            <tfoot id="tfoot-isps"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <h2 class="card-title">Perkiraan Biaya Staf DPPD</h2>
+            <p class="card-desc">Daftar di atas adalah perkiraan perhitungan kasar dengan cara hitung yang mungkin tidak tepat (catatan Excel B27).</p>
+          </div>
+          <div class="split-box">
+            <strong>Total Staf DPPD:</strong>
+            <input id="bu-dppd-staff" type="number" min="0" step="1" class="inline-num" />
+            <span>orang</span>
+          </div>
+        </div>
+        <div id="bu-dppd-breakdown" class="dppd-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-note no-print">
+    <span>Kalkulator Keuangan Program (PREU · NDP · OOC · KPB) · Berbasis HITUNG_PREU.xlsx</span>
+    <span>Semua perubahan tersimpan otomatis di browser (localStorage) · 100% berjalan offline</span>
+  </footer>
+
+  <!-- Rekap Gabungan 4 Program Modal -->
+  <div id="summary-all-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="summary-all-title">
+    <div class="modal-box" style="max-width:860px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="summary-all-title" class="card-title" style="font-size:15px;">Rekapitulasi Gabungan 4 Program (PREU · NDP · OOC · KPB)</h2>
+          <p class="card-desc">Ringkasan total seluruh program secara paralel beserta total agregat.</p>
+        </div>
+        <button id="btn-close-summary-all" type="button" class="btn">Tutup</button>
+      </div>
+      <div id="summary-all-body" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Audit Modal -->
+  <div id="audit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="audit-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="audit-title" class="card-title" style="font-size:15px;">Audit 3 Temuan Rumus di HITUNG_PREU.xlsx</h2>
+          <p class="card-desc">Gunakan toggle <strong>Terkoreksi / Excel Asli</strong> di header untuk membandingkan kedua hasil secara instan.</p>
+        </div>
+        <button id="btn-close-audit" type="button" class="btn">Tutup</button>
+      </div>
+
+      <div class="audit-item">
+        <h4>1. Sheet "PreU 2026" Sel K29 — Double-Count Honor Dosen</h4>
+        <p>Rumus asli Excel: <code>=K16 + SUMIF(K10:K26, "&gt;0")</code> menghasilkan <strong>Rp 29.000.000</strong> karena rentang <code>K10:K26</code> ikut menjumlahkan ulang baris K10–K15 (Rp 8 jt) dan subtotal K16 (Rp 10 jt).</p>
+        <p style="color:var(--text-primary);"><strong>Mode Terkoreksi:</strong> menjumlahkan seluruh Honor Dosen positif dari Tabel PAUI + F/S = <strong>Rp 11.000.000</strong> (total dibayarkan Rp 54.184.299, bukan Rp 72.184.299).</p>
+      </div>
+
+      <div class="audit-item">
+        <h4>2. Sheet "Unit Cost" Sel C59:C61 — Referensi Salah pada PREU 2026</h4>
+        <p>Rumus asli Excel pada Bagian C (PREU Bahasa Indonesia 2026): <code>=$C$36/B59</code> masih merujuk ke Total Cost Bagian B (Rp 7.675.281) alih-alih Bagian C (<code>$C$54</code> = Rp 3.324.281).</p>
+        <p style="color:var(--text-primary);"><strong>Mode Terkoreksi:</strong> memakai Total Direct Cost Bagian C sehingga cost per peserta (25 orang) adalah <strong>Rp 132.971</strong>, bukan Rp 307.011.</p>
+      </div>
+
+      <div class="audit-item" style="margin-bottom:0;">
+        <h4>3. Sheet "Unit Cost" Sel F24:F26 — Profit +30% Terkalikan Ganda</h4>
+        <p>Rumus asli Excel pada Bagian A (MOOCs Bahasa Inggris): <code>=D24*(1+0.3)</code> mengalikan harga +20% dengan 1,3 (efektif +56%), berbeda dari Bagian B &amp; C yang memakai <code>=C41*(1+0.3)</code>.</p>
+        <p style="color:var(--text-primary);"><strong>Mode Terkoreksi:</strong> menghitung <code>Cost × (1 + 30%)</code> secara konsisten (25 peserta: <strong>Rp 473.249</strong>, bukan Rp 567.899).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
