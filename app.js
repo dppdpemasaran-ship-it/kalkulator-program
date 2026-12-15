@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'kalkulator_program_ui_v3';
+  const STORAGE_KEY = 'kalkulator_program_ui_v4';
   const THEME_KEY = 'kalkulator_preu_theme_v1';
 
   const COURSE_SCHEMES = {
@@ -59,16 +59,1748 @@
       courses: [],
       packages: [
         {
-          id: 'ndp_pkg_1',
-          name: 'NDP Judul XX',
-          peserta: 30,
-          proposedPrice: 1500000,
-          allocationMode: 'duration',
-          courses: [
-            { id: 'nc1', no: 1, funding: 'paui', scheme: 'kredit_il', group: 'Baru', name: 'Course 1 (Pendanaan PAUI)', tarif: 500000, duration: 2, directCost: 2044167, pph21Rate: 5 },
-            { id: 'nc2', no: 2, funding: 'paui', scheme: 'kredit_il', group: 'Baru', name: 'Course 2 (Pendanaan PAUI)', tarif: 500000, duration: 2, directCost: 2044167, pph21Rate: 5 },
-            { id: 'nc3', no: 3, funding: 'fs',   scheme: 'kredit_il', group: 'Baru', name: 'Course 3 (Pendanaan F/S)',  tarif: 500000, duration: 2, directCost: 377500,  pph21Rate: 5 }
+          "id": "ndp_pkg_1",
+          "name": "LeadSmart: Leadership in Higher Education",
+          "peserta": 0,
+          "proposedPrice": 405405,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_1_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Lead with Impact: The Psychology of Leadership in Higher Education",
+              "lecturer": "- Prof. Corina D.S. Riantoputra, M.Com., Ph.D., - Dr. Mira Sekar Arumi, M.Psi., Psikolog - Dr. Alice Salendu, M.B.A., M.Psi., Psikolog",
+              "faculty": "FPSIKOLOGI",
+              "tarif": 5556,
+              "duration": 30.3,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_1_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Strategi Pengambilan Keputusan Efektif pada Pengelola Pendidikan Tinggi",
+              "lecturer": "Dr. Muthia Pramesti, S.E., M.M.",
+              "faculty": "FEB",
+              "tarif": 5556,
+              "duration": 15,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_1_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Dinamika Kekuasaan dan Kepemimpinan dalam Organisasi Pendidikan Tinggi",
+              "lecturer": "Dr. Nadia Yovani, M.Si, CertDA",
+              "faculty": "FISIP",
+              "tarif": 5556,
+              "duration": 5,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_1_4",
+              "no": 4,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Tata Kelola Risiko Hukum Untuk Pengambil Keputusan (Governing Legal Risk for Decision Makers)",
+              "lecturer": "Dr. Fitriana, S.H., M.H",
+              "faculty": "FH",
+              "tarif": 5556,
+              "duration": 20,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
           ]
+        },
+        {
+          "id": "ndp_pkg_2",
+          "name": "ActiveFit Pro: Gaya Hidup Aktif & Performa Olahraga Modern",
+          "peserta": 2,
+          "proposedPrice": 1081081,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_2_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Exercise for Modern Life: Cara Berolahraga dengan Benar untuk Kesehatan dan Performa Tubuh",
+              "lecturer": "Dr. dr. Listya Tresnanti Mirtha, Sp.KO, Subsp.APK(K), MARS",
+              "faculty": "FK",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_2_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Gizi Seimbang untuk Aktivitas Olahraga Harian",
+              "lecturer": "Wahyu Kurnia Yusrin Putra, SKM. MKM.",
+              "faculty": "FKM",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_2_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Recharge & Recover: Optimalisasi Tidur dan Istirahat Pasca Berolahraga",
+              "lecturer": "Ns. Liya Arista, S.Kep., M.Kep.,SP.Kep.M.B",
+              "faculty": "FIK",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_2_4",
+              "no": 4,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pengantar Psikologi Olahraga dan Latihan",
+              "lecturer": "Edward Andriyanto Sutardhio, M.Psi, Psikolog",
+              "faculty": "FPSIKOLOGI",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_3",
+          "name": "Academic Success Bootcamp: Preparing High School Students for University Life",
+          "peserta": 2,
+          "proposedPrice": 405405,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_3_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Menulis Ilmiah Tanpa Plagiarisme: Penulisan dan Sitasi Akademik (Writing Without Plagiarism: Academic Writing and Citation)",
+              "lecturer": "Dr. Noor Fatia Lastika Sari, S.Hum., M.Hum",
+              "faculty": "FIB",
+              "tarif": 5556,
+              "duration": 12.5,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_3_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Penguatan Penalaran Kuantitatif melalui Matematika Keuangan",
+              "lecturer": "Fida Fathiyah Addini, M.Si",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_3_3",
+              "no": 3,
+              "funding": "fs",
+              "scheme": "nonkredit_il",
+              "group": "Baru",
+              "name": "Literasi dan Pemanfaatan Artificial Intelligence (AI) yang Bertanggung Jawab",
+              "lecturer": "Dr. Panca Hadi Putra, B.Sc. (Hons.), S.H., M.Bus., M.Kn",
+              "faculty": "Fasilkom",
+              "tarif": 11111,
+              "duration": 2.5,
+              "directCost": 377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_4",
+          "name": "Pengenalan Riset Dasar Untuk Siswa Menengah Atas",
+          "peserta": 1,
+          "proposedPrice": 405405,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_4_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Riset Itu Seru! Langkah Awal jadi Peneliti Muda",
+              "lecturer": "- Astari Dwiranti, M.Eng., Ph.D. - Prof. Anom Bowolaksono, Ph.D",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 7.5,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_4_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pengenalan Riset Bidang Kesehatan untuk Siswa Sekolah Menengah Atas",
+              "lecturer": "- apt. Delly Ramadon, M.Farm. Ph.D. - Abdul Kadir, S.K.M., M.Sc. - Dr. Linda Erlina, M.Farm",
+              "faculty": "FFARMASI",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_4_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Riset Bidang Sosial Humaniora",
+              "lecturer": "- Dr. Yeni Budi Rachman - Dr. Wiwit Ratnasari - Dr. Raisye Soleh Haghia - Shuri M. Gietty, PhD.",
+              "faculty": "FIB",
+              "tarif": 5556,
+              "duration": 7.5,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_4_4",
+              "no": 4,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Future Scientist: Inovasi Material Sains dan Teknologi Berkelanjutan dari Sumber Daya Alam.",
+              "lecturer": "- Dewangga Oky Bagus Apriandanu, S.Si, M.Si, Ph.D - Dr. Muhamad Frendy Setyawan, S.SI., M.Ked.Trop.",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 7.5,
+              "directCost": 16377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_5",
+          "name": "Fondasi Data Science dan Big Data",
+          "peserta": 6,
+          "proposedPrice": 900900,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_5_1",
+              "no": 1,
+              "funding": "fs",
+              "scheme": "nonkredit_il",
+              "group": "Baru",
+              "name": "Statistika",
+              "lecturer": "Dr. Prima Dewi Purnamasari, S.T., M.Sc",
+              "faculty": "FT",
+              "tarif": 11111,
+              "duration": 35,
+              "directCost": 377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_5_2",
+              "no": 2,
+              "funding": "fs",
+              "scheme": "nonkredit_il",
+              "group": "Baru",
+              "name": "Pemrograman Berorientasi Objek dan Praktik",
+              "lecturer": "Dr. Ruki Harwahyu, S.T., M.T., M.Sc",
+              "faculty": "FT",
+              "tarif": 11111,
+              "duration": 35,
+              "directCost": 377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_5_3",
+              "no": 3,
+              "funding": "fs",
+              "scheme": "nonkredit_il",
+              "group": "Baru",
+              "name": "Teknologi Big Data",
+              "lecturer": "I Gde Dharma Nugraha, S.T., M.T., Ph.D",
+              "faculty": "FT",
+              "tarif": 11111,
+              "duration": 35,
+              "directCost": 377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_6",
+          "name": "Cybersecurity",
+          "peserta": 9,
+          "proposedPrice": 270270,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_6_1",
+              "no": 1,
+              "funding": "fs",
+              "scheme": "nonkredit_il",
+              "group": "Baru",
+              "name": "Pengantar Analisis Malware",
+              "lecturer": "Yan Maraden, S.T., M.T., M.Sc.",
+              "faculty": "FT",
+              "tarif": 11111,
+              "duration": 15,
+              "directCost": 377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_6_2",
+              "no": 2,
+              "funding": "fs",
+              "scheme": "nonkredit_il",
+              "group": "Baru",
+              "name": "Computer Forensic",
+              "lecturer": "Dr. Ruki Harwahyu, S.T., M.T., M.Sc",
+              "faculty": "FT",
+              "tarif": 11111,
+              "duration": 15,
+              "directCost": 377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_7",
+          "name": "Integrasi AI, Sains Data dan Teknologi Geospasial",
+          "peserta": 8,
+          "proposedPrice": 675675,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_7_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pengantar Kecerdasan Buatan",
+              "lecturer": "Dr. Prima Dewi Purnamasari, M.T., M.Sc.",
+              "faculty": "FT",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_7_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Data Understanding",
+              "lecturer": "Devvi Sarwinda, M.Kom.",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 26,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_7_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Inovasi Teknologi Geospasial di Bidang Agrikultur",
+              "lecturer": "Iqbal Putut As Shidiq, M.Sc., Ph.D",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 2,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_8",
+          "name": "Perubahan Sosial dan Administrasi",
+          "peserta": 9,
+          "proposedPrice": 270270,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_8_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Ekonomi Sektor Publik",
+              "lecturer": "Muhamad Imam Alfie Syarien, MPA",
+              "faculty": "FIA",
+              "tarif": 5556,
+              "duration": 7.5,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_8_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Perencanaan Sumber Daya Manusia",
+              "lecturer": "Dr. Muhammad Ramaditya, BBA,, M.Sc.",
+              "faculty": "FIA",
+              "tarif": 5556,
+              "duration": 3.75,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_8_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Migrasi dan Multikulturalisme",
+              "lecturer": "Dr. Riska Sri Handayani, S.I.P., M.A.",
+              "faculty": "SPPB",
+              "tarif": 5556,
+              "duration": 3,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_9",
+          "name": "Geosains: Bumi dan Sumber Dayanya",
+          "peserta": 1,
+          "proposedPrice": 360360,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_9_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pengantar Fisika Batuan Digital",
+              "lecturer": "Dr. Muhammad Bisri Mustofa, S.Pd., M.Si",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 15,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_9_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Geologi Dasar",
+              "lecturer": "Asri Oktavioni Indraswati, S.T., M.Sc",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 5,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_10",
+          "name": "Sains Terapan untuk Kehidupan Modern: Material, Korosi, dan Cahaya",
+          "peserta": 1,
+          "proposedPrice": 405405,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_10_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Teknologi Material Untuk Komponen Sepeda",
+              "lecturer": "Dr. Wahyuaji Narottama Putra, S.T., M.T.",
+              "faculty": "FT",
+              "tarif": 5556,
+              "duration": 2,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_10_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Polarisasi Cahaya dan Beberapa Aplikasi",
+              "lecturer": "Efta Yudiarsah, M.Si., Ph.D.",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 5,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_10_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Termodinamika Korosi",
+              "lecturer": "Anawati, S.Si., M.Sc., Ph.D",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 9,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_11",
+          "name": "Sinergi Teknologi Bangunan, Kesehatan Lingkungan, dan Inklusivitas Sosial dalam Menciptakan Lingkungan Berkelanjutan",
+          "peserta": 5,
+          "proposedPrice": 675675,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_11_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Topik Khusus Teknologi Bangunan - Bangunan Hemat Energi",
+              "lecturer": "Dr.-Ing. Ir. Ova Candra Dewi, S.T., M.Sc., GP, IPU.",
+              "faculty": "FT",
+              "tarif": 5556,
+              "duration": 7,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_11_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Menciptakan Kota untuk Semua: Pengantar Kota Inklusif",
+              "lecturer": "Dr. Husnul Fitri, S.Psi., M.Si.",
+              "faculty": "SPPB",
+              "tarif": 5556,
+              "duration": 6,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_11_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Bahaya Kesehatan Lingkungan dalam Aktivitas Industri",
+              "lecturer": "Fitri Kurniasari, S.K.M., M.K.K.K., Ph.D",
+              "faculty": "FKM",
+              "tarif": 5556,
+              "duration": 7,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_12",
+          "name": "Kompetensi Keuangan Terapan",
+          "peserta": 7,
+          "proposedPrice": 540540,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_12_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pemotongan PPh 21 untuk Karyawan",
+              "lecturer": "Dr. Neni Susilawati, S.Sos., M.A., CertDA., CSRS.",
+              "faculty": "FIA",
+              "tarif": 5556,
+              "duration": 14,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_12_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Penilaian Obligasi",
+              "lecturer": "Maulana Malik, S.Si., M.Si., Ph.D.",
+              "faculty": "FMIPA",
+              "tarif": 5556,
+              "duration": 20,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_12_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "ISAK 35 Penyajian Laporan Keuangan Entitas Non Laba",
+              "lecturer": "Arthaingan H Mutiha",
+              "faculty": "VOKASI",
+              "tarif": 5556,
+              "duration": 9,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_12_4",
+              "no": 4,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Akuntansi Aset Tetap",
+              "lecturer": "Arthaingan H Mutiha",
+              "faculty": "VOKASI",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_13",
+          "name": "Kesehatan (Health)",
+          "peserta": 3,
+          "proposedPrice": 540540,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_13_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pengantar Kedokteran Penerbangan",
+              "lecturer": "dr. Ferdi Afian, Sp.KP",
+              "faculty": "FK",
+              "tarif": 5556,
+              "duration": 15,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_13_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Peranan K3 dalam Melindungi Kesehatan dan Keselamatan Pekerjan",
+              "lecturer": "Abdul Kadir SKM, M.Sc",
+              "faculty": "FKM",
+              "tarif": 5556,
+              "duration": 40,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_13_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pneumonia: Pembunuh Utama Balita yang Terlupakan",
+              "lecturer": "Dr. dr. Nastiti Kaswandani, Sp.A(K)",
+              "faculty": "FK",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_14",
+          "name": "Kelas Holistik untuk Pengembangan Diri, Karier, dan Keluarga",
+          "peserta": 9,
+          "proposedPrice": 630630,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_14_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Manajemen Emosi pada Anak Usia Dini",
+              "lecturer": "Prof. Farida Kurniawati, S.Psi., M.Sp.Ed., Ph.D., Psikolog",
+              "faculty": "FPSIKOLOGI",
+              "tarif": 5556,
+              "duration": 7,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_14_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Edukasi Seks Usia Dini",
+              "lecturer": "Prof. Farida Kurniawati, S.Psi., M.Sp.Ed., Ph.D., Psikolog",
+              "faculty": "FPSIKOLOGI",
+              "tarif": 5556,
+              "duration": 7,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_14_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Mengenal Diri dan Merencanakan Kehidupan",
+              "lecturer": "Prof. Dr. Rose Mini Agoes Salim, M.Psi., Psikolog",
+              "faculty": "FPSIKOLOGI",
+              "tarif": 5556,
+              "duration": 11,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_14_4",
+              "no": 4,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Ergonomi",
+              "lecturer": "Prof. Dr. Indri Hapsari Susilowati, S.K.M., M.K.K.K",
+              "faculty": "FKM",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_15",
+          "name": "Pengobatan Rasional",
+          "peserta": 5,
+          "proposedPrice": 270270,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_15_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Rational Self Medication",
+              "lecturer": "Dr. apt. Desak Gede Budi Krisnamurti, M.Biomed",
+              "faculty": "FK",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_15_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Optimalisasi Peran Remaja dalam Pencegahan Stunting dan Anemia Melalui Pemanfaatan Herbal",
+              "lecturer": "dr. Ilham Utama Surya, SpOG",
+              "faculty": "FK",
+              "tarif": 5556,
+              "duration": 13,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_16",
+          "name": "Bisnis dan Start-Up 101: Ubah Ide Jadi Income",
+          "peserta": 15,
+          "proposedPrice": 270270,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_16_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pengantar Bisnis",
+              "lecturer": "Aswin Dewanto Hadisumarto, SE., MIA",
+              "faculty": "FEB",
+              "tarif": 5556,
+              "duration": 14,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_16_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Introduction to Entrepreneur Behavior: From Idea to Impact",
+              "lecturer": "Aswin Dewanto Hadisumarto, SE., MIA",
+              "faculty": "FEB",
+              "tarif": 5556,
+              "duration": 14,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_16_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Start Up 101: Strategi Membangun Start Up Mulai dari 0",
+              "lecturer": "Dr.Muthia Pramesti, SE, MM",
+              "faculty": "FEB",
+              "tarif": 5556,
+              "duration": 14,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_17",
+          "name": "Strategi Bisnis Berbasis Data: Dari Analisis hingga Proyeksi Keuangan",
+          "peserta": 11,
+          "proposedPrice": 450450,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_17_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Dasar-Dasar Analitik Bisnis",
+              "lecturer": "Feri Priatna, S.E., M.Sc., CertDA",
+              "faculty": "FEB",
+              "tarif": 5556,
+              "duration": 8,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_17_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Analisis Preskriptif",
+              "lecturer": "Nurul Husnah, A.Md.A.K., S.E., M.S.Ak",
+              "faculty": "FEB",
+              "tarif": 5556,
+              "duration": 10,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_17_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Dasar Pemodelan Keuangan",
+              "lecturer": "Luluk Widyawati, PhD",
+              "faculty": "FEB",
+              "tarif": 5556,
+              "duration": 8,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        },
+        {
+          "id": "ndp_pkg_18",
+          "name": "Produk Farmasi: Dari Hulu ke Hilir",
+          "peserta": 4,
+          "proposedPrice": 450450,
+          "allocationMode": "duration",
+          "courses": [
+            {
+              "id": "nc_18_1",
+              "no": 1,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pharmacist Patient Counseling Series: Diabetes Mellitus",
+              "lecturer": "apt. Larasati Arrum Kusumawardani, M.Si",
+              "faculty": "FFARMASI",
+              "tarif": 5556,
+              "duration": 5,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_18_2",
+              "no": 2,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pengantar Sistem Manajemen Mutu di Industri Farmasi",
+              "lecturer": "Dr. apt. Kurnia Sari Setio Putri, M.Farm",
+              "faculty": "FFARMASI",
+              "tarif": 5556,
+              "duration": 3,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            },
+            {
+              "id": "nc_18_3",
+              "no": 3,
+              "funding": "paui",
+              "scheme": "nonkredit_sp",
+              "group": "Baru",
+              "name": "Pembuatan Model Hewan Coba pada Uji preklinik bagian dari Pengembangan Obat",
+              "lecturer": "apt. Tri Wahyuni, M.Biomed., Ph.D.",
+              "faculty": "FFARMASI",
+              "tarif": 5556,
+              "duration": 3,
+              "directCost": 12377500,
+              "honorPph21Rate": 5,
+              "pph21Rate": 5
+            }
+          ]
+        }
+      ]
+    };
+  }
+
+  function createDefaultOocBucket() {
+    return {
+      splits: {
+        paui: { ui: 70, creator: 20, fs: 10 },
+        fs: { ui: 50, creator: 20, fs: 30 }
+      },
+      courses: [
+        {
+          "id": "ooc_1",
+          "no": 1,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Psikologi & HIV: Memahami, Mencegah, Menangani",
+          "lecturer": "Bona Sardo Hasoloan Hutahaean, S.Psi., M.Psi., Psikolog",
+          "faculty": "FPSIKOLOGI",
+          "tarif": 5556,
+          "peserta": 9,
+          "duration": 15,
+          "proposedPrice": 225225,
+          "directCost": 6377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_2",
+          "no": 2,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Membangun Budaya Well-Being di Instansi Pemerintah: Kunci Retensi dan Inovasi ASN Muda",
+          "lecturer": "Dr. Lina Miftahul Jannah, M.Si.",
+          "faculty": "FIA",
+          "tarif": 5556,
+          "peserta": 9,
+          "duration": 10,
+          "proposedPrice": 225225,
+          "directCost": 4377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_3",
+          "no": 3,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "AI Prediktif untuk Penemuan Obat: Transformasi Riset Farmasi Modern",
+          "lecturer": "apt. Callista Andinie Mulyadi",
+          "faculty": "FARMASI",
+          "tarif": 5556,
+          "peserta": 3,
+          "duration": 15,
+          "proposedPrice": 225225,
+          "directCost": 4377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_4",
+          "no": 4,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Produk Halal: Implementasi dan Sertifikasi",
+          "lecturer": "apt. Astried Leonyza, M.Farm",
+          "faculty": "FARMASI",
+          "tarif": 5556,
+          "peserta": 2,
+          "duration": 10,
+          "proposedPrice": 270270,
+          "directCost": 6377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_5",
+          "no": 5,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Penyakit Degeneratif: Obat vs Herbal",
+          "lecturer": "apt. Tri Wahyuni, M.Biomed. Ph.D",
+          "faculty": "FARMASI",
+          "tarif": 5556,
+          "peserta": 4,
+          "duration": 6,
+          "proposedPrice": 225225,
+          "directCost": 6377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_6",
+          "no": 6,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "What’s in Your Skin Routine? The Science and Safety Behind Your Cosmetics",
+          "lecturer": "Dr. Eng. apt. Ayun Erwina Arifianti, M.Farm.",
+          "faculty": "FARMASI",
+          "tarif": 5556,
+          "peserta": 2,
+          "duration": 24,
+          "proposedPrice": 225225,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_7",
+          "no": 7,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Teknik Excel & Statistik Terapan untuk Analitik Data Bisnis",
+          "lecturer": "Machmudin Eka Prasetya S.E., Ak., M.Ak, CA., Ph.D",
+          "faculty": "FEB",
+          "tarif": 5556,
+          "peserta": 30,
+          "duration": 5,
+          "proposedPrice": 225225,
+          "directCost": 6377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_8",
+          "no": 8,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Swamedikasi Rasional (Rational Self Medication)",
+          "lecturer": "Dr. Apt. Desak Gede Budi Krisnamuri, S.Farm., M.Biomed",
+          "faculty": "FK",
+          "tarif": 5556,
+          "peserta": 6,
+          "duration": 10,
+          "proposedPrice": 180180,
+          "directCost": 2044167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_9",
+          "no": 9,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Kedokteran Penerbangan Haji dan Umrah",
+          "lecturer": "dr. Ferdi Afian, Sp.KP",
+          "faculty": "FK",
+          "tarif": 5556,
+          "peserta": 1,
+          "duration": 25,
+          "proposedPrice": 315315,
+          "directCost": 6377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_10",
+          "no": 10,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "The future doctor’s blueprint: career and character essentials",
+          "lecturer": "Dr. dr. Rita Mustika, M.Epid",
+          "faculty": "FK",
+          "tarif": 5556,
+          "peserta": 4,
+          "duration": 12,
+          "proposedPrice": 405405,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_11",
+          "no": 11,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Indonesian Idle: A History of Leisure, Luxury, and Landscapes",
+          "lecturer": "Yudi Bachrioktora, M.A",
+          "faculty": "FIB",
+          "tarif": 5556,
+          "peserta": 5,
+          "duration": 25,
+          "proposedPrice": 180180,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_12",
+          "no": 12,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Introduction to Construction Digitalisation",
+          "lecturer": "Titi Sari Nurul R, S.T., M.Sc., Ph.D.",
+          "faculty": "FT",
+          "tarif": 5556,
+          "peserta": 5,
+          "duration": 10,
+          "proposedPrice": 180180,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_13",
+          "no": 13,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Chemical Process Simulation",
+          "lecturer": "Ir. Rahma Muthia, S.T., M.Sc., Ph.D.",
+          "faculty": "FT",
+          "tarif": 5556,
+          "peserta": 8,
+          "duration": 8,
+          "proposedPrice": 225225,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_14",
+          "no": 14,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Architecture Heritage in Indonesia",
+          "lecturer": "Elita Nuraeny, S.Ars., M.A.",
+          "faculty": "FT",
+          "tarif": 5556,
+          "peserta": 3,
+          "duration": 5,
+          "proposedPrice": 180180,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_15",
+          "no": 15,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Generative AI: Pengetahuan Essensial bagi Profesional Data dan Teknik Program",
+          "lecturer": "Devvi Sarwinda, S.Si, M.Kom",
+          "faculty": "FMIPA",
+          "tarif": 5556,
+          "peserta": 6,
+          "duration": 15,
+          "proposedPrice": 270270,
+          "directCost": 6377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_16",
+          "no": 16,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Thinking Sociologically: Building Essential Thinking Skills for a Complex World",
+          "lecturer": "Raphaella Dewantari Dwianto, M.A. , Ph.D.",
+          "faculty": "FISIP",
+          "tarif": 5556,
+          "peserta": 13,
+          "duration": 14,
+          "proposedPrice": 180180,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_17",
+          "no": 17,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "From Atoms to Solar Cells: Physics of Quantum Materials",
+          "lecturer": "Dr. Adam Badra Cahaya",
+          "faculty": "FMIPA",
+          "tarif": 5556,
+          "peserta": 1,
+          "duration": 10,
+          "proposedPrice": 405405,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_18",
+          "no": 18,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Aplikasi Pelayanan Kesehatan Kerja",
+          "lecturer": "Dr. Eng. Stevan Deby Anbiya Muhamad Sunarno, SKM, MKKK",
+          "faculty": "FKM",
+          "tarif": 5556,
+          "peserta": 5,
+          "duration": 25,
+          "proposedPrice": 225225,
+          "directCost": 4377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_19",
+          "no": 19,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Manajemen Gizi Bencana",
+          "lecturer": "Dr. Fatmah, SKM, MSc.",
+          "faculty": "SPPB",
+          "tarif": 5556,
+          "peserta": 1,
+          "duration": 10,
+          "proposedPrice": 315315,
+          "directCost": 4377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_20",
+          "no": 20,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Fisioterapi Dada I – Latihan Pernapasan",
+          "lecturer": "Riza Pahlawi, Str.Ftr., M.Kes.",
+          "faculty": "VOKASI",
+          "tarif": 5556,
+          "peserta": 2,
+          "duration": 12,
+          "proposedPrice": 225225,
+          "directCost": 6377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_21",
+          "no": 21,
+          "funding": "paui",
+          "scheme": "nonkredit_sp",
+          "group": "Baru",
+          "name": "Smart News, Safe AI: Digital Ethics and Accountability for Future Journalists",
+          "lecturer": "Peny Meliaty Hutabarat, S.Sos., MSM",
+          "faculty": "VOKASI",
+          "tarif": 5556,
+          "peserta": 2,
+          "duration": 6,
+          "proposedPrice": 405405,
+          "directCost": 5377500,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_22",
+          "no": 22,
+          "funding": "paui",
+          "scheme": "kredit_il",
+          "group": "Baru",
+          "name": "OOCs Kredit 2026: Produksi Acara Non Berita di Radio",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 32,
+          "duration": 2,
+          "proposedPrice": 225225,
+          "directCost": 6395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_23",
+          "no": 23,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOC Kredit 2026: Bahasa Jepang dalam Komunikasi Lintas Budaya",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 3,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_24",
+          "no": 24,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Dasar Teknologi Pengelolaan Informasi",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 6,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_25",
+          "no": 25,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Dasar-dasar Ilmu Perpustakaan, Informasi, dan Kearsipan",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 2,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_26",
+          "no": 26,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Dasar-dasar Organisasi Informasi",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 3,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_27",
+          "no": 27,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Dinamika Budaya Kontemporer Taiwan",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 0,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_28",
+          "no": 28,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Etika Terapan",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 6,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_29",
+          "no": 29,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Etnisitas di Prancis",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 4,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_30",
+          "no": 30,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Hukum Kesehatan",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 44,
+          "duration": 2,
+          "proposedPrice": 225225,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_31",
+          "no": 31,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Kebudayaan Indonesia",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 15,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_32",
+          "no": 32,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Keterampilan Bahasa Isyarat",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 0,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_33",
+          "no": 33,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Literasi Digital",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 3,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_34",
+          "no": 34,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Makanan dan Praktik Kuliner Nusantara",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 0,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_35",
+          "no": 35,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Migrasi dan Identitas Transnasional di Eropa",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 2,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_36",
+          "no": 36,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "OOCs Kredit 2026: Religi Jawa",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 2,
+          "duration": 3,
+          "proposedPrice": 315315,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_37",
+          "no": 37,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "MOOCs FIB UI 2025 Bahasa Jepang dalam Komunikasi Lintas Budaya",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 1,
+          "duration": 3,
+          "proposedPrice": 270270,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_38",
+          "no": 38,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "MOOCs FIB UI 2025 Makanan dan Praktik Kuliner Nusantara",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 1,
+          "duration": 3,
+          "proposedPrice": 270270,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_39",
+          "no": 39,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "MOOCs FIB UI Genap 2024/2025 Bahasa Jepang dalam Komunikasi Lintas Budaya (Berbayar)",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 1,
+          "duration": 3,
+          "proposedPrice": 180180,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_40",
+          "no": 40,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "MOOCs FIB UI Genap 2024/2025 Dasar Teknologi Pengelolaan Informasi (Berbayar)",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 1,
+          "duration": 3,
+          "proposedPrice": 180180,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_41",
+          "no": 41,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "MOOCs FIB UI Genap 2024/2025 Dasar-dasar Ilmu Perpustakaan, Informasi, dan Kearsipan (Berbayar)",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 1,
+          "duration": 3,
+          "proposedPrice": 180180,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_42",
+          "no": 42,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "MOOCs FIB UI Genap 2024/2025 Dasar-Dasar Organisasi Informasi (Berbayar)",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 1,
+          "duration": 3,
+          "proposedPrice": 180180,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
+        },
+        {
+          "id": "ooc_43",
+          "no": 43,
+          "funding": "fs",
+          "scheme": "kredit_il",
+          "group": "Rerun",
+          "name": "MOOCs FIB UI Genap 2024/2025 Literasi Digital (Berbayar)",
+          "lecturer": "",
+          "faculty": "",
+          "tarif": 500000,
+          "peserta": 1,
+          "duration": 3,
+          "proposedPrice": 180180,
+          "directCost": 395167,
+          "honorPph21Rate": 5,
+          "pph21Rate": 5
         }
       ]
     };
@@ -119,14 +1851,14 @@
             { id: 'p4', no: 4, funding: 'paui', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Hukum Kesehatan', tarif: 500000, peserta: 94, duration: 2, proposedPrice: 200000, directCost: 2044167 },
             { id: 'p5', no: 5, funding: 'paui', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Analisis Farmasi Dasar', tarif: 500000, peserta: 15, duration: 2, proposedPrice: 500000, directCost: 2044167 },
             { id: 'p6', no: 6, funding: 'paui', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Sosiologi Organisasi dan Institusi', tarif: 500000, peserta: 71, duration: 3, proposedPrice: 300000, directCost: 2044167 },
-            { id: 'p7', no: 8, funding: 'paui', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Etika dan Pengembangan Pribadi', tarif: 500000, peserta: 40, duration: 3, proposedPrice: 300000, directCost: 2044167 },
-            { id: 'p8', no: 9, funding: 'paui', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Fisika Komputasi', tarif: 500000, peserta: 30, duration: 4, proposedPrice: 600000, directCost: 2044167 },
-            { id: 'f1', no: 10, funding: 'fs', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Biologi Umum', tarif: 500000, peserta: 78, duration: 2, proposedPrice: 200000, directCost: 377500 },
-            { id: 'f2', no: 11, funding: 'fs', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Fisiologi Tumbuhan', tarif: 500000, peserta: 2, duration: 3, proposedPrice: 250000, directCost: 377500 }
+            { id: 'p7', no: 7, funding: 'paui', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Etika dan Pengembangan Pribadi', tarif: 500000, peserta: 40, duration: 3, proposedPrice: 300000, directCost: 2044167 },
+            { id: 'p8', no: 8, funding: 'paui', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Fisika Komputasi', tarif: 500000, peserta: 30, duration: 4, proposedPrice: 600000, directCost: 2044167 },
+            { id: 'f1', no: 9, funding: 'fs', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Biologi Umum', tarif: 500000, peserta: 78, duration: 2, proposedPrice: 200000, directCost: 377500 },
+            { id: 'f2', no: 10, funding: 'fs', scheme: 'kredit_il', group: 'Rerun', name: 'Pre-University 2026 Fisiologi Tumbuhan', tarif: 500000, peserta: 2, duration: 3, proposedPrice: 250000, directCost: 377500 }
           ]
         },
         NDP: createDefaultNdpBucket(),
-        OOC: createEmptyProgramBucket()
+        OOC: createDefaultOocBucket()
       },
       unitCost: {
         scenarios: [
@@ -375,10 +2107,10 @@
           ...(Array.isArray(bucket.fsCourses) ? bucket.fsCourses.map(c => ({ ...c, funding: 'fs' })) : [])
         ];
 
-    const allCourses = rawCourses.map(c => {
+    const allCourses = rawCourses.map((c, idx) => {
       const funding = c.funding === 'fs' ? 'fs' : 'paui';
       const split = bucket.splits[funding] || bucket.splits.paui;
-      return { ...computeSingleCourse(c, split, roundingRule), funding, split };
+      return { ...computeSingleCourse(c, split, roundingRule), no: idx + 1, funding, split };
     });
 
     const pauiRows = allCourses.filter(r => r.funding === 'paui');
@@ -496,7 +2228,7 @@
 
         return {
           ...c,
-          no: c.no || (cIdx + 1),
+          no: cIdx + 1,
           packageId: pkg.id,
           packageName: pkg.name,
           funding,
@@ -930,7 +2662,7 @@
   // =========================================================================
   function matchesCourseFilter(row) {
     const q = (state.courseSearch || '').trim().toLowerCase();
-    if (q && !row.name.toLowerCase().includes(q)) return false;
+    if (q && !row.name.toLowerCase().includes(q) && !String(row.lecturer || '').toLowerCase().includes(q) && !String(row.faculty || '').toLowerCase().includes(q)) return false;
     if (state.courseFilter === 'paui') return row.funding === 'paui';
     if (state.courseFilter === 'fs') return row.funding === 'fs';
     if (state.courseFilter === 'Baru') return row.group === 'Baru';
@@ -951,7 +2683,7 @@
 
   function buildProgramRowsHTML(rows, bucket) {
     if (!rows.length) {
-      return `<tr><td colspan="25" class="center text-muted" style="padding:22px;">Belum ada course untuk program <strong>${state.activeProgram}</strong>. Klik <strong>+ Tambah Baris</strong> atau <strong>+ Hitung &amp; Tambah Course Baru</strong> di atas.</td></tr>`;
+      return `<tr><td colspan="27" class="center text-muted" style="padding:22px;">Belum ada course untuk program <strong>${state.activeProgram}</strong>. Klik <strong>+ Tambah Baris</strong> atau <strong>+ Hitung &amp; Tambah Course Baru</strong> di atas.</td></tr>`;
     }
 
     const filtered = rows
@@ -959,7 +2691,7 @@
       .filter(item => matchesCourseFilter(item.r));
 
     if (!filtered.length) {
-      return `<tr><td colspan="25" class="center text-muted" style="padding:18px;">Tidak ada course yang cocok dengan filter pencarian.</td></tr>`;
+      return `<tr><td colspan="27" class="center text-muted" style="padding:18px;">Tidak ada course yang cocok dengan filter pencarian.</td></tr>`;
     }
 
     const spP = bucket.splits.paui;
@@ -989,6 +2721,14 @@
           <td class="left">
             <input type="text" class="cell-input text w-name" value="${esc(r.name)}" title="${esc(r.name)}"
               data-action="course" data-idx="${originalIdx}" data-field="name" />
+          </td>
+          <td class="left">
+            <input type="text" class="cell-input text w-lecturer" value="${esc(r.lecturer || '')}" title="${esc(r.lecturer || '')}" placeholder="Nama dosen..."
+              aria-label="Nama Dosen" data-action="course" data-idx="${originalIdx}" data-field="lecturer" />
+          </td>
+          <td class="left">
+            <input type="text" class="cell-input text w-fs" value="${esc(r.faculty || '')}" title="${esc(r.faculty || '')}" placeholder="F/S..."
+              aria-label="Fakultas / Sekolah (F/S)" data-action="course" data-idx="${originalIdx}" data-field="faculty" />
           </td>
           <td class="left">
             <select class="cell-input text w-fund" aria-label="Sumber Pendanaan"
@@ -1074,7 +2814,7 @@
     if (!foot) return;
     foot.innerHTML = `
       <tr>
-        <td colspan="7" class="left">Total (${state.activeProgram} — ${progCalc.totalCourses} course)</td>
+        <td colspan="9" class="left">Total (${state.activeProgram} — ${progCalc.totalCourses} course)</td>
         <td class="mono">${fmtInt.format(totals.peserta)}</td>
         <td colspan="2"></td>
         <td class="mono">${rp(totals.omzet)}</td>
@@ -1122,7 +2862,7 @@
     const t = pkg.totals;
     return `
       <tr>
-        <td colspan="7" class="left">Total Paket — ${esc(pkg.name)} (${pkg.rows.length} course · ${fmtInt.format(pkg.peserta)} peserta)</td>
+        <td colspan="9" class="left">Total Paket — ${esc(pkg.name)} (${pkg.rows.length} course · ${fmtInt.format(pkg.peserta)} peserta)</td>
         <td class="mono">${pkg.rows.length ? '100%' : '0%'}</td>
         <td class="mono">${rp(t.omzet)}</td>
         <td class="mono text-muted">${rp(t.ppn)}</td>
@@ -1192,6 +2932,14 @@
             <td class="left">
               <input type="text" class="cell-input text w-name" value="${esc(r.name)}" title="${esc(r.name)}"
                 data-action="ndp-course" data-pkg="${pkgIdx}" data-idx="${cIdx}" data-field="name" />
+            </td>
+            <td class="left">
+              <input type="text" class="cell-input text w-lecturer" value="${esc(r.lecturer || '')}" title="${esc(r.lecturer || '')}" placeholder="Nama dosen..."
+                aria-label="Nama Dosen" data-action="ndp-course" data-pkg="${pkgIdx}" data-idx="${cIdx}" data-field="lecturer" />
+            </td>
+            <td class="left">
+              <input type="text" class="cell-input text w-fs" value="${esc(r.faculty || '')}" title="${esc(r.faculty || '')}" placeholder="F/S..."
+                aria-label="Fakultas / Sekolah (F/S)" data-action="ndp-course" data-pkg="${pkgIdx}" data-idx="${cIdx}" data-field="faculty" />
             </td>
             <td class="left">
               <select class="cell-input text w-fund" aria-label="Sumber Pendanaan"
@@ -1300,6 +3048,8 @@
                 <tr>
                   <th class="center" style="width:40px;">No</th>
                   <th class="left" style="min-width:220px;">Nama Course dalam Paket NDP</th>
+                  <th class="left" style="min-width:175px;">Nama Dosen</th>
+                  <th class="left" style="width:116px;">F/S</th>
                   <th class="left" style="width:162px;">Pendanaan</th>
                   <th class="left" style="width:170px;">Jenis &amp; Skema Tarif</th>
                   <th class="left" style="width:82px;">Status</th>
@@ -1322,7 +3072,7 @@
                   <th class="center no-print" style="width:36px;"></th>
                 </tr>
               </thead>
-              <tbody>${rowsHTML || `<tr><td colspan="22" class="center text-muted" style="padding:18px;">Belum ada course di paket ini. Klik <strong>+ Tambah Course</strong>.</td></tr>`}</tbody>
+              <tbody>${rowsHTML || `<tr><td colspan="24" class="center text-muted" style="padding:18px;">Belum ada course di paket ini. Klik <strong>+ Tambah Course</strong>.</td></tr>`}</tbody>
               <tfoot data-ndp-pkg-foot="${pkg.id}">${renderNdpPackageFootHTML(pkg)}</tfoot>
             </table>
           </div>
@@ -1937,13 +3687,13 @@
           xlsCell(`Alokasi: ${pkg.allocationMode === 'equal' ? 'Sama Rata' : 'Proporsional Lama'}`)
         ]));
         rows.push(xlsRow([
-          'No', 'Nama Course', 'Pendanaan', 'Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Porsi (%)',
+          'No', 'Nama Course', 'Nama Dosen', 'F/S', 'Pendanaan', 'Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Porsi (%)',
           'Alokasi Omzet', 'Alokasi PPN', 'Direct Cost (Rp)', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto',
           'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'
         ].map(h => xlsCell(h, 'Header'))));
         pkg.rows.forEach((r, idx) => {
           rows.push(xlsRow([
-            xlsCell(idx + 1), xlsCell(r.name), xlsCell(r.funding.toUpperCase()), xlsCell(r.schemeMeta.label), xlsCell(r.group),
+            xlsCell(idx + 1), xlsCell(r.name), xlsCell(r.lecturer || ''), xlsCell(r.faculty || ''), xlsCell(r.funding.toUpperCase()), xlsCell(r.schemeMeta.label), xlsCell(r.group),
             xlsCell(r.tarif, 'Money'), xlsCell(r.schemeMeta.unit), xlsCell(r.duration), xlsCell(`${(r.share * 100).toFixed(1)}%`),
             xlsCell(Math.round(r.omzet), 'Money'), xlsCell(Math.round(r.ppn), 'Money'), xlsCell(Math.round(r.directCost), 'Money'),
             xlsCell(Math.round(r.honor), 'Money'), xlsCell(`${r.honorPph21Rate}%`), xlsCell(Math.round(r.honorPph21), 'Money'), xlsCell(Math.round(r.netto), 'Money'),
@@ -1952,7 +3702,7 @@
           ]));
         });
         rows.push(xlsRow([
-          xlsCell(`Total Paket (${pkg.peserta} org)`, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell('100%', 'Bold'),
+          xlsCell(`Total Paket (${pkg.peserta} org)`, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell('100%', 'Bold'),
           xlsCell(Math.round(pkg.totals.omzet), 'MoneyBold'), xlsCell(Math.round(pkg.totals.ppn), 'MoneyBold'), xlsCell(Math.round(pkg.totals.directCost), 'MoneyBold'),
           xlsCell(Math.round(pkg.totals.honor), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(pkg.totals.honorPph21), 'MoneyBold'), xlsCell(Math.round(pkg.totals.netto), 'MoneyBold'),
           xlsCell(Math.round(pkg.totals.ui), 'MoneyBold'), xlsCell(Math.round(pkg.totals.creator), 'MoneyBold'), xlsCell(''),
@@ -1974,13 +3724,13 @@
     }
 
     const headers = () => [
-      'No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Peserta',
+      'No', 'Nama Course', 'Nama Dosen', 'F/S', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Peserta',
       'Harga Diajukan', 'Harga Course', 'Omzet', 'PPN 11%', 'Direct Cost (Rp)',
       'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'BEP', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'
     ].map(h => xlsCell(h, 'Header'));
 
     const mapRows = (rows) => rows.map(r => xlsRow([
-      xlsCell(r.no), xlsCell(r.name), xlsCell(r.funding.toUpperCase()), xlsCell(r.schemeMeta.label), xlsCell(r.group),
+      xlsCell(r.no), xlsCell(r.name), xlsCell(r.lecturer || ''), xlsCell(r.faculty || ''), xlsCell(r.funding.toUpperCase()), xlsCell(r.schemeMeta.label), xlsCell(r.group),
       xlsCell(r.tarif, 'Money'), xlsCell(r.schemeMeta.unit), xlsCell(r.duration), xlsCell(r.peserta),
       xlsCell(r.proposedPrice, 'Money'), xlsCell(r.hargaCourse, 'Money'), xlsCell(Math.round(r.omzet), 'Money'), xlsCell(r.ppn, 'Money'),
       xlsCell(Math.round(r.directCost), 'Money'),
@@ -1993,7 +3743,7 @@
       xlsRow([xlsCell(`${pm.fullName} — Tabel Perhitungan Course (PAUI & F/S)`, 'Title')]),
       xlsRow(headers()),
       ...mapRows(progCalc.rows),
-      xlsRow([xlsCell(`Total ${pm.code}`, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(progCalc.totals.peserta, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(Math.round(progCalc.totals.omzet), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.ppn), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.directCost), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.honor), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.honorPph21), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.netto), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.ui), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.creator), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.pph21), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.creatorNet), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.fs), 'MoneyBold')]),
+      xlsRow([xlsCell(`Total ${pm.code}`, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(progCalc.totals.peserta, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(Math.round(progCalc.totals.omzet), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.ppn), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.directCost), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.honor), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.honorPph21), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.netto), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.ui), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.creator), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.pph21), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.creatorNet), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.fs), 'MoneyBold')]),
       xlsRow([]),
       xlsRow([xlsCell(`Rekapitulasi ${pm.code}`, 'Title')]),
       xlsRow([xlsCell('Honor Dosen'), xlsCell(Math.round(progCalc.rekap.honor), 'Money')]),
@@ -2100,11 +3850,11 @@
     const calc = computeAll(state);
     const progCalc = calc.programs[state.activeProgram];
     if (progCalc.isPackageMode) {
-      const header = ['Program', 'Nama Paket NDP', 'Peserta Paket', 'Harga Paket', 'No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Porsi (%)', 'Alokasi Omzet', 'Alokasi PPN', 'Direct Cost', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
+      const header = ['Program', 'Nama Paket NDP', 'Peserta Paket', 'Harga Paket', 'No', 'Nama Course', 'Nama Dosen', 'F/S', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Porsi (%)', 'Alokasi Omzet', 'Alokasi PPN', 'Direct Cost', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
       const lines = [header.join(',')];
       progCalc.packages.forEach(pkg => pkg.rows.forEach((r, idx) => {
         lines.push([
-          'NDP', `"${String(pkg.name).replace(/"/g, '""')}"`, pkg.peserta, pkg.hargaPaket, idx + 1, `"${String(r.name).replace(/"/g, '""')}"`, r.funding.toUpperCase(),
+          'NDP', `"${String(pkg.name).replace(/"/g, '""')}"`, pkg.peserta, pkg.hargaPaket, idx + 1, `"${String(r.name).replace(/"/g, '""')}"`, `"${String(r.lecturer || '').replace(/"/g, '""')}"`, `"${String(r.faculty || '').replace(/"/g, '""')}"`, r.funding.toUpperCase(),
           `"${r.schemeMeta.label}"`, r.group, r.tarif, r.schemeMeta.unit, r.duration,
           `${(r.share * 100).toFixed(1)}%`, Math.round(r.omzet), Math.round(r.ppn), Math.round(r.directCost),
           Math.round(r.honor), `${r.honorPph21Rate}%`, Math.round(r.honorPph21), Math.round(r.netto), Math.round(r.ui), Math.round(r.creator), `${r.pph21Rate}%`,
@@ -2115,11 +3865,11 @@
       showToast('File CSV program NDP berhasil diunduh');
       return;
     }
-    const header = ['Program', 'No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Peserta', 'Harga Diajukan', 'Harga Course', 'Omzet', 'PPN 11%', 'Direct Cost', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'BEP', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
+    const header = ['Program', 'No', 'Nama Course', 'Nama Dosen', 'F/S', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Peserta', 'Harga Diajukan', 'Harga Course', 'Omzet', 'PPN 11%', 'Direct Cost', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'BEP', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
     const lines = [header.join(',')];
     progCalc.rows.forEach(r => {
       lines.push([
-        state.activeProgram, r.no, `"${String(r.name).replace(/"/g, '""')}"`, r.funding.toUpperCase(), `"${r.schemeMeta.label}"`, r.group,
+        state.activeProgram, r.no, `"${String(r.name).replace(/"/g, '""')}"`, `"${String(r.lecturer || '').replace(/"/g, '""')}"`, `"${String(r.faculty || '').replace(/"/g, '""')}"`, r.funding.toUpperCase(), `"${r.schemeMeta.label}"`, r.group,
         r.tarif, r.schemeMeta.unit, r.duration, r.peserta, r.proposedPrice, r.hargaCourse, Math.round(r.omzet), r.ppn,
         Math.round(r.directCost), Math.round(r.honor), `${r.honorPph21Rate}%`, Math.round(r.honorPph21), Math.round(r.netto),
         r.bepPeserta, Math.round(r.ui), Math.round(r.creator), `${r.pph21Rate}%`, Math.round(r.pph21), Math.round(r.creatorNet), Math.round(r.fs)
@@ -2292,22 +4042,22 @@
     let rows;
     if (progId === 'NDP') {
       rows = [
-        ['Nama Paket NDP', 'Peserta Paket', 'Harga Diajukan Paket', 'Alokasi', 'No', 'Nama Course dalam Paket NDP', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
-        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 1, 'Course 1 (Pendanaan PAUI)', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcPaui, 5, 5],
-        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 2, 'Course 2 (Pendanaan PAUI)', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcPaui, 5, 5],
-        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 3, 'Course 3 (Pendanaan F/S)', 'F/S', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcFs, 5, 5]
+        ['Nama Paket NDP', 'Peserta Paket', 'Harga Diajukan Paket', 'Alokasi', 'No', 'Nama Course dalam Paket NDP', 'Nama Dosen', 'F/S', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
+        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 1, 'Course 1 (Pendanaan PAUI)', 'Dr. Ahmad Wijaya', 'FMIPA', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcPaui, 5, 5],
+        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 2, 'Course 2 (Pendanaan PAUI)', 'Dr. Siti Rahayu', 'FEB', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcPaui, 5, 5],
+        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 3, 'Course 3 (Pendanaan F/S)', 'Prof. Budi Santoso', 'FT', 'F/S', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcFs, 5, 5]
       ];
     } else if (progId === 'OOC') {
       rows = [
-        ['No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
-        [1, 'OOC Pengantar Literasi Digital', 'PAUI', 'Non-Kredit — Self-Paced', 'Baru', 5556, 10, 60, 150000, dcPaui, 5, 5],
-        [2, 'OOC Komunikasi Profesional', 'F/S', 'Non-Kredit — Instructor-Led', 'Rerun', 11111, 12, 40, 200000, dcFs, 5, 5]
+        ['No', 'Nama Course', 'Nama Dosen', 'F/S', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
+        [1, 'OOC Pengantar Literasi Digital', 'Dr. Ahmad Wijaya', 'FASILKOM', 'PAUI', 'Non-Kredit — Self-Paced', 'Baru', 5556, 10, 60, 150000, dcPaui, 5, 5],
+        [2, 'OOC Komunikasi Profesional', 'Dr. Siti Rahayu', 'FISIP', 'F/S', 'Non-Kredit — Instructor-Led', 'Rerun', 11111, 12, 40, 200000, dcFs, 5, 5]
       ];
     } else {
       rows = [
-        ['No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
-        [1, 'Pre-University 2026 Ilmu Bumi', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, 45, 250000, dcPaui, 5, 5],
-        [2, 'Pre-University 2026 Biologi Umum', 'F/S', 'Kredit — Instructor-Led', 'Rerun', 500000, 2, 78, 200000, dcFs, 5, 5]
+        ['No', 'Nama Course', 'Nama Dosen', 'F/S', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
+        [1, 'Pre-University 2026 Ilmu Bumi', 'Dr. Ahmad Wijaya', 'FMIPA', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, 45, 250000, dcPaui, 5, 5],
+        [2, 'Pre-University 2026 Biologi Umum', 'Dr. Siti Rahayu', 'FK', 'F/S', 'Kredit — Instructor-Led', 'Rerun', 500000, 2, 78, 200000, dcFs, 5, 5]
       ];
     }
     const blob = buildXlsxBlob(`Template ${progId}`, rows);
@@ -2607,18 +4357,45 @@
     return neg ? -n : n;
   }
 
+  const FACULTY_CODE_RE = /^(ft|feb|fk|fkg|fkm|fik|fh|fib|fisip|fia|fmipa|fasilkom|farmasi|ffarmasi|fpsikologi|psikologi|vokasi|sppb|sil|sksg|pascasarjana)$/i;
+
+  function cleanCellText(v) {
+    return String(v ?? '').replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
   function normHeader(v) {
-    return String(v ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+    return cleanCellText(v).toLowerCase();
+  }
+
+  function guessProgramFromSheetName(sheetName) {
+    const s = normHeader(sheetName);
+    if (!s) return null;
+    if (s.includes('rekap') || s.includes('unit cost') || s.includes('operasional') || s.includes('biaya user') || s.includes('master')) return null;
+    if (s.includes('preu') || s.includes('pre-u') || s.includes('pre u')) return 'PREU';
+    if (s.includes('ndp')) return 'NDP';
+    if (s.includes('ooc') || s.includes('mooc')) return 'OOC';
+    return null;
   }
 
   function detectHeaderRowMap(row) {
     const map = {};
     const genericPphCols = [];
     let hits = 0;
+    let inRightCalcZone = false;
     row.forEach((cell, idx) => {
       const h = normHeader(cell);
       if (!h) return;
-      if (map.pkgName === undefined && (h.includes('nama paket') || h === 'paket' || h.includes('paket ndp'))) {
+      if (
+        h.includes('omzet') ||
+        h.includes('netto') ||
+        h.includes('pencipta') ||
+        (h.includes('honor dosen') && !h.includes('tarif')) ||
+        h === 'ui' ||
+        h === 'bep'
+      ) {
+        inRightCalcZone = true;
+      }
+      if (map.pkgName === undefined && !h.includes('nama course') && (h.includes('nama paket') || h === 'paket' || h.includes('paket ndp') || h.includes('ndp judul') || h.includes('judul ndp') || h.includes('jenis ndp'))) {
         map.pkgName = idx; hits++; return;
       }
       if (map.alloc === undefined && (h.includes('alokasi') && !h.includes('omzet') && !h.includes('ppn'))) {
@@ -2627,8 +4404,14 @@
       if (map.name === undefined && (h.includes('nama course') || h.includes('jenis pembelajaran') || h.includes('mata kuliah') || h.includes('judul course') || h === 'course' || h === 'nama' || h === 'pembelajaran')) {
         map.name = idx; hits++; return;
       }
+      if (map.lecturer === undefined && !h.includes('honor') && !h.includes('pph') && (h.includes('nama dosen') || h === 'dosen' || h.includes('pengajar') || h.includes('instruktur') || h.includes('lecturer'))) {
+        map.lecturer = idx; hits++; return;
+      }
       if (map.funding === undefined && (h.includes('pendanaan') || h.includes('sumber dana') || h === 'dana' || h === 'funding')) {
         map.funding = idx; hits++; return;
+      }
+      if (!inRightCalcZone && map.faculty === undefined && !h.includes('bagi hasil') && !h.includes('%') && (h === 'f/s' || h === 'fs' || h === 'f/s/v' || h.includes('fakultas') || h === 'faculty')) {
+        map.faculty = idx; hits++; return;
       }
       if (map.scheme === undefined && (h.includes('skema') || h.includes('jenis program') || h.includes('jenis &') || h === 'scheme' || h === 'kategori')) {
         map.scheme = idx; hits++; return;
@@ -2647,7 +4430,7 @@
           genericPphCols.push(idx); hits++; return;
         }
       }
-      if (map.tarif === undefined && (h.includes('tarif') || h.includes('honor/sks') || h.includes('honor per')) && !h.includes('pph') && !h.includes('skema')) {
+      if (map.tarif === undefined && (h === 'tarif' || h.includes('tarif') || h.includes('honor/sks') || h.includes('honor per')) && !h.includes('pph') && !h.includes('skema')) {
         map.tarif = idx; hits++; return;
       }
       if (map.unit === undefined && (h === 'satuan' || h === 'unit')) {
@@ -2727,6 +4510,12 @@
     let colMap = null;
     let sectionFunding = 'paui';
     let sectionGroup = 'Baru';
+    let lastPkgName = '';
+    let lastPkgFunding = 'paui';
+    let lastPkgPeserta = 0;
+    let lastPkgHasPeserta = false;
+    let lastPkgPrice = 0;
+    let lastPkgAlloc = 'duration';
     const rawItems = [];
 
     for (let rIdx = 0; rIdx < sheetRows.length; rIdx++) {
@@ -2734,30 +4523,46 @@
       const rowJoined = row.map(c => normHeader(c)).filter(Boolean).join(' ');
       if (!rowJoined) continue;
 
-      // Detect section funding & status hints from banner rows
+      // Detect header row
       const detectedMap = detectHeaderRowMap(row);
       if (detectedMap) {
         colMap = detectedMap;
+        lastPkgName = '';
+        lastPkgFunding = sectionFunding;
+        lastPkgPeserta = 0;
+        lastPkgHasPeserta = false;
+        lastPkgPrice = 0;
+        lastPkgAlloc = 'duration';
         continue;
       }
 
-      if (rowJoined.includes('pendanaan f/s') || rowJoined.includes('— f/s') || rowJoined.includes('- f/s')) {
+      if (rowJoined.includes('pendanaan f/s') || rowJoined.includes('pendanaan fakultas') || rowJoined.includes('— f/s') || rowJoined.includes('- f/s')) {
         sectionFunding = 'fs';
       } else if (rowJoined.includes('pendanaan paui') || rowJoined.includes('— paui') || rowJoined.includes('- paui')) {
         sectionFunding = 'paui';
       }
-      if (/\(rerun\)|\bcourse rerun\b/.test(rowJoined) && !/\(baru\)/.test(rowJoined)) {
+      if (/\brerun\b/.test(rowJoined) && !/\bbaru\b/.test(rowJoined) && (!colMap || !cleanCellText(row[colMap.tarif]))) {
         sectionGroup = 'Rerun';
-      } else if (/\(baru\)|\bcourse baru\b/.test(rowJoined) && !/\(rerun\)/.test(rowJoined)) {
+      } else if (/\bbaru\b/.test(rowJoined) && !/\brerun\b/.test(rowJoined) && (!colMap || !cleanCellText(row[colMap.tarif]))) {
         sectionGroup = 'Baru';
       }
 
       if (!colMap) continue;
 
-      const nameRaw = String(row[colMap.name] ?? '').trim();
+      const firstCellLow = normHeader(row[0]);
+      if (/^(total|jumlah|subtotal)$/.test(firstCellLow)) continue;
+
+      let nameRaw = cleanCellText(row[colMap.name]);
+      let facultyRaw = colMap.faculty !== undefined ? cleanCellText(row[colMap.faculty]) : '';
+      if (colMap.faculty !== undefined && FACULTY_CODE_RE.test(nameRaw) && facultyRaw.length >= 12 && !FACULTY_CODE_RE.test(facultyRaw)) {
+        const tmp = nameRaw;
+        nameRaw = facultyRaw;
+        facultyRaw = tmp;
+      }
+
       const nameLow = nameRaw.toLowerCase();
       if (!nameRaw) continue;
-      if (/^(total|jumlah|subtotal|rekap|honor dosen|bagi hasil|yang perlu|catatan|keterangan|program kredit|program non|a$|b$|c$|d$)/.test(nameLow)) {
+      if (/^(total|jumlah|subtotal|rekap|honor dosen|bagi hasil|yang perlu|catatan|keterangan|program kredit|program non|program ndp|a$|b$|c$|d$)/.test(nameLow)) {
         continue;
       }
 
@@ -2765,7 +4570,7 @@
       let funding = sectionFunding;
       if (fundingCell) {
         if (fundingCell.includes('f/s') || fundingCell === 'fs' || fundingCell.includes('fakultas') || fundingCell.includes('sekolah')) funding = 'fs';
-        else if (fundingCell.includes('paui')) funding = 'paui';
+        else if (fundingCell.includes('paui') || fundingCell === 'pau') funding = 'paui';
       }
 
       const statusCell = colMap.status !== undefined ? normHeader(row[colMap.status]) : '';
@@ -2780,6 +4585,7 @@
       const tarif = tarifRaw > 0 ? Math.round(tarifRaw) : schemeMeta.defaultTarif;
 
       const durationRaw = colMap.duration !== undefined ? parseFlexNumber(row[colMap.duration]) : 0;
+      const hasPesertaCell = colMap.peserta !== undefined && cleanCellText(row[colMap.peserta]) !== '';
       const pesertaRaw = colMap.peserta !== undefined ? parseFlexNumber(row[colMap.peserta]) : 0;
       const proposedRaw = colMap.proposedPrice !== undefined ? parseFlexNumber(row[colMap.proposedPrice]) : 0;
       const hargaCourseRaw = colMap.hargaCourse !== undefined ? parseFlexNumber(row[colMap.hargaCourse]) : 0;
@@ -2791,18 +4597,39 @@
       if (!hasAnyNumeric) continue;
 
       let proposedPrice = Math.round(proposedRaw);
-      if (proposedPrice <= 0 && ppnRaw > 0) proposedPrice = Math.round(ppnRaw / 0.11);
-      else if (proposedPrice <= 0 && hargaCourseRaw > 0) proposedPrice = Math.round(hargaCourseRaw / 1.11);
+      if (proposedPrice <= 0 && ppnRaw > 0) proposedPrice = Math.floor(ppnRaw / 0.11);
+      else if (proposedPrice <= 0 && hargaCourseRaw > 0) proposedPrice = Math.floor(hargaCourseRaw / 1.11);
 
       const duration = durationRaw > 0 ? durationRaw : meta.defaultDuration;
-      const peserta = Math.max(0, Math.round(pesertaRaw));
-      const directCost = dcRaw > 0 ? Math.round(dcRaw) : (funding === 'fs' ? dcFs : dcPaui);
+      let peserta = Math.max(0, Math.round(pesertaRaw));
+      let hasPeserta = hasPesertaCell;
       const honorPph21Rate = colMap.honorPph21 !== undefined ? normalizePphRate(row[colMap.honorPph21]) : 5;
       const pph21Rate = colMap.pph21 !== undefined ? normalizePphRate(row[colMap.pph21]) : 5;
 
-      const pkgName = colMap.pkgName !== undefined ? String(row[colMap.pkgName] ?? '').trim() : '';
+      const lecturerRaw = colMap.lecturer !== undefined ? cleanCellText(row[colMap.lecturer]) : '';
+      let pkgName = colMap.pkgName !== undefined ? cleanCellText(row[colMap.pkgName]) : '';
       const allocRaw = colMap.alloc !== undefined ? normHeader(row[colMap.alloc]) : '';
-      const allocMode = allocRaw.includes('sama') || allocRaw.includes('equal') ? 'equal' : 'duration';
+      let allocMode = allocRaw.includes('sama') || allocRaw.includes('equal') ? 'equal' : 'duration';
+
+      // Forward-fill merged cells for NDP package continuation rows
+      if (colMap.pkgName !== undefined) {
+        if (pkgName) {
+          lastPkgName = pkgName;
+          lastPkgFunding = funding;
+          lastPkgPeserta = peserta;
+          lastPkgHasPeserta = hasPeserta;
+          lastPkgPrice = proposedPrice;
+          lastPkgAlloc = allocMode;
+        } else if (lastPkgName) {
+          pkgName = lastPkgName;
+          if (!fundingCell) funding = lastPkgFunding;
+          if (!hasPeserta && lastPkgHasPeserta) { peserta = lastPkgPeserta; hasPeserta = true; }
+          if (proposedPrice <= 0 && lastPkgPrice > 0) proposedPrice = lastPkgPrice;
+          if (!allocRaw) allocMode = lastPkgAlloc;
+        }
+      }
+
+      const directCost = dcRaw > 0 ? Math.round(dcRaw) : (funding === 'fs' ? dcFs : dcPaui);
 
       rawItems.push({
         pkgName,
@@ -2811,9 +4638,12 @@
         scheme,
         group,
         name: nameRaw,
+        lecturer: lecturerRaw,
+        faculty: facultyRaw,
         tarif,
         duration,
         peserta,
+        hasPeserta,
         proposedPrice,
         directCost,
         honorPph21Rate,
@@ -2832,7 +4662,7 @@
           pkgMap.set(key, {
             id: `ndp_imp_${Date.now()}_${pkgMap.size + 1}`,
             name: key,
-            peserta: hasPackageCol ? (it.peserta > 0 ? it.peserta : 30) : Math.max(0, num(fb.peserta)),
+            peserta: hasPackageCol ? (it.hasPeserta ? it.peserta : 30) : Math.max(0, num(fb.peserta)),
             proposedPrice: hasPackageCol ? (it.proposedPrice > 0 ? it.proposedPrice : 1500000) : Math.max(0, num(fb.proposedPrice)),
             allocationMode: hasPackageCol ? it.allocMode : (fb.allocationMode === 'equal' ? 'equal' : 'duration'),
             courses: []
@@ -2846,6 +4676,8 @@
           scheme: it.scheme,
           group: it.group,
           name: it.name,
+          lecturer: it.lecturer,
+          faculty: it.faculty,
           tarif: it.tarif,
           duration: it.duration,
           directCost: it.directCost,
@@ -2864,6 +4696,8 @@
       scheme: it.scheme,
       group: it.group,
       name: it.name,
+      lecturer: it.lecturer,
+      faculty: it.faculty,
       tarif: it.tarif,
       peserta: it.peserta,
       duration: it.duration,
@@ -2875,18 +4709,78 @@
     return { kind: 'courses', courses, totalCourses: courses.length };
   }
 
+  function extractAutoMultiSheetImport(sheets, calc) {
+    const ndpPkgMap = new Map();
+    const byProgram = {
+      PREU: { courses: [] },
+      NDP: { packages: [] },
+      OOC: { courses: [] }
+    };
+    const sheetSummary = [];
+    let totalCourses = 0;
+
+    sheets.forEach((sh, sIdx) => {
+      const progId = guessProgramFromSheetName(sh.name);
+      if (!progId) return;
+      const res = extractProgramImport(sh.rows, progId, calc);
+      if (!res || res.totalCourses === 0) return;
+
+      totalCourses += res.totalCourses;
+      if (progId === 'NDP' && res.kind === 'packages') {
+        res.packages.forEach(pkg => {
+          const key = pkg.name;
+          if (!ndpPkgMap.has(key)) {
+            ndpPkgMap.set(key, {
+              ...pkg,
+              id: `ndp_auto_${Date.now()}_${ndpPkgMap.size + 1}`,
+              courses: []
+            });
+          }
+          const targetPkg = ndpPkgMap.get(key);
+          pkg.courses.forEach(c => {
+            targetPkg.courses.push({
+              ...c,
+              id: `${targetPkg.id}_c${targetPkg.courses.length + 1}`,
+              no: targetPkg.courses.length + 1
+            });
+          });
+        });
+        sheetSummary.push({ sheet: sh.name, program: progId, packages: res.packages.length, courses: res.totalCourses });
+      } else if (res.kind === 'courses') {
+        res.courses.forEach(c => {
+          byProgram[progId].courses.push({
+            ...c,
+            id: `${progId.toLowerCase()}_auto_${Date.now()}_${sIdx}_${byProgram[progId].courses.length + 1}`,
+            no: byProgram[progId].courses.length + 1
+          });
+        });
+        sheetSummary.push({ sheet: sh.name, program: progId, packages: 0, courses: res.totalCourses });
+      }
+    });
+
+    byProgram.NDP.packages = Array.from(ndpPkgMap.values());
+    const matchedPrograms = ['PREU', 'NDP', 'OOC'].filter(p =>
+      p === 'NDP' ? byProgram.NDP.packages.length > 0 : byProgram[p].courses.length > 0
+    );
+    return { kind: 'auto', byProgram, sheetSummary, totalCourses, matchedPrograms };
+  }
+
   // Import modal runtime state
   let importExcelCtx = { fileName: '', sheets: [], sheetIdx: 0, parsed: null };
 
   function syncImportModalLabels() {
     const targetProg = document.getElementById('imp-target-program').value;
-    document.getElementById('imp-template-prog').textContent = targetProg;
-    document.getElementById('imp-confirm-prog').textContent = targetProg;
+    document.getElementById('imp-template-prog').textContent = targetProg === 'AUTO' ? state.activeProgram : targetProg;
+    document.getElementById('imp-confirm-prog').textContent = targetProg === 'AUTO' ? 'Semua Program Terdeteksi' : targetProg;
     const hintEl = document.getElementById('imp-template-cols-hint');
     if (hintEl) {
-      hintEl.textContent = targetProg === 'NDP'
-        ? 'Kolom NDP: Nama Paket NDP · Peserta Paket · Harga Diajukan Paket · Alokasi · No · Nama Course · Pendanaan · Jenis & Skema Tarif · Status · Tarif Honor · Lama · Direct Cost (Rp) · Tarif PPh 21 (Honor) · Tarif PPh 21 (Pencipta)'
-        : `Kolom ${targetProg}: No · Nama Course · Pendanaan · Jenis & Skema Tarif · Status · Tarif Honor · Lama · Peserta · Harga Diajukan · Direct Cost (Rp) · Tarif PPh 21 (Honor) · Tarif PPh 21 (Pencipta)`;
+      if (targetProg === 'AUTO') {
+        hintEl.textContent = 'Mode Otomatis: membaca seluruh sheet (PREU, NDP, OOC) sekaligus berdasarkan nama sheet & struktur kolom.';
+      } else {
+        hintEl.textContent = targetProg === 'NDP'
+          ? 'Kolom NDP: Nama Paket NDP · Peserta Paket · Harga Diajukan Paket · Alokasi · No · Nama Course · Nama Dosen · F/S · Pendanaan · Jenis & Skema Tarif · Status · Tarif Honor · Lama · Direct Cost (Rp) · Tarif PPh 21 (Honor) · Tarif PPh 21 (Pencipta)'
+          : `Kolom ${targetProg}: No · Nama Course · Nama Dosen · F/S · Pendanaan · Jenis & Skema Tarif · Status · Tarif Honor · Lama · Peserta · Harga Diajukan · Direct Cost (Rp) · Tarif PPh 21 (Honor) · Tarif PPh 21 (Pencipta)`;
+      }
     }
   }
 
@@ -2896,7 +4790,7 @@
     document.getElementById('imp-mode').value = 'append';
     document.getElementById('input-import-excel').value = '';
     document.getElementById('imp-dropzone-title').textContent = 'Klik untuk pilih file Excel (.xlsx / .xls / .csv) atau seret ke sini';
-    document.getElementById('imp-dropzone-sub').textContent = 'Otomatis mendeteksi kolom: Nama Course, Pendanaan (PAUI/F/S), Skema Tarif, Status, Tarif, Lama, Peserta, Harga Diajukan, Direct Cost, Tarif PPh 21 (Honor & Pencipta)';
+    document.getElementById('imp-dropzone-sub').textContent = 'Otomatis mendeteksi kolom: Nama Course, Nama Dosen, F/S, Pendanaan (PAUI/F/S), Skema Tarif, Status, Tarif, Lama, Peserta, Harga Diajukan, Direct Cost, Tarif PPh 21 (Honor & Pencipta)';
     document.getElementById('imp-sheet-bar').style.display = 'none';
     document.getElementById('imp-ndp-fallback').style.display = 'none';
     document.getElementById('imp-preview-area').style.display = 'none';
@@ -2913,6 +4807,49 @@
     syncImportModalLabels();
     if (!importExcelCtx.sheets.length) return;
     const targetProg = document.getElementById('imp-target-program').value;
+    const sheetSel = document.getElementById('imp-sheet-select');
+    const badge = document.getElementById('imp-summary-badge');
+    const ndpBar = document.getElementById('imp-ndp-fallback');
+    const prevArea = document.getElementById('imp-preview-area');
+    const prevNote = document.getElementById('imp-preview-note');
+    const prevWrap = document.getElementById('imp-preview-wrap');
+    const confirmBtn = document.getElementById('btn-confirm-import-excel');
+
+    if (sheetSel) sheetSel.disabled = targetProg === 'AUTO';
+
+    if (targetProg === 'AUTO') {
+      const autoRes = extractAutoMultiSheetImport(importExcelCtx.sheets, computeAll(state));
+      importExcelCtx.parsed = autoRes;
+      ndpBar.style.display = 'none';
+      prevArea.style.display = 'block';
+      if (autoRes.totalCourses === 0) {
+        badge.className = 'badge badge-danger';
+        badge.textContent = '0 sheet cocok';
+        confirmBtn.disabled = true;
+        prevNote.textContent = 'Tidak ditemukan sheet dengan nama PREU / NDP / OOC. Pilih Program Tujuan secara manual di atas.';
+        prevWrap.innerHTML = `<div class="center text-muted" style="padding:18px;font-size:12px;">Pastikan nama sheet mengandung kata <strong>PREU</strong>, <strong>NDP</strong>, atau <strong>OOC</strong>, atau pilih program tujuan manual.</div>`;
+        return;
+      }
+      confirmBtn.disabled = false;
+      badge.className = 'badge badge-ok';
+      const parts = [];
+      if (autoRes.byProgram.PREU.courses.length) parts.push(`PREU: ${autoRes.byProgram.PREU.courses.length} course`);
+      if (autoRes.byProgram.NDP.packages.length) parts.push(`NDP: ${autoRes.byProgram.NDP.packages.length} paket (${autoRes.byProgram.NDP.packages.reduce((s, p) => s + p.courses.length, 0)} course)`);
+      if (autoRes.byProgram.OOC.courses.length) parts.push(`OOC: ${autoRes.byProgram.OOC.courses.length} course`);
+      badge.textContent = `${autoRes.sheetSummary.length} sheet · ${autoRes.totalCourses} course`;
+      prevNote.textContent = `Ringkasan multi-sheet otomatis — ${parts.join(' · ')}:`;
+      const sumRows = autoRes.sheetSummary.map(s => `<tr>
+        <td class="left" style="font-weight:600;">${esc(s.sheet)}</td>
+        <td class="center"><span class="badge badge-ok">${s.program}</span></td>
+        <td class="mono">${s.program === 'NDP' ? `${s.packages} paket` : '—'}</td>
+        <td class="mono">${s.courses} course</td>
+      </tr>`).join('');
+      prevWrap.innerHTML = `<table class="fin-table"><thead><tr>
+        <th class="left">Nama Sheet Excel</th><th class="center">Program Tujuan</th><th>Paket NDP</th><th>Jumlah Course</th>
+      </tr></thead><tbody>${sumRows}</tbody></table>`;
+      return;
+    }
+
     const sheet = importExcelCtx.sheets[importExcelCtx.sheetIdx] || importExcelCtx.sheets[0];
     const ndpFallback = {
       name: document.getElementById('imp-ndp-pkg-name').value.trim() || sheet.name || 'NDP Import',
@@ -2923,13 +4860,6 @@
     const res = extractProgramImport(sheet.rows, targetProg, computeAll(state), ndpFallback);
     importExcelCtx.parsed = res;
 
-    const badge = document.getElementById('imp-summary-badge');
-    const ndpBar = document.getElementById('imp-ndp-fallback');
-    const prevArea = document.getElementById('imp-preview-area');
-    const prevNote = document.getElementById('imp-preview-note');
-    const prevWrap = document.getElementById('imp-preview-wrap');
-    const confirmBtn = document.getElementById('btn-confirm-import-excel');
-
     ndpBar.style.display = (targetProg === 'NDP' && !res.hasPackageCol && res.totalCourses > 0) ? 'flex' : 'none';
     prevArea.style.display = 'block';
 
@@ -2938,7 +4868,7 @@
       badge.textContent = '0 baris terdeteksi';
       confirmBtn.disabled = true;
       prevNote.textContent = `Tidak ditemukan baris course pada sheet "${sheet.name}". Pilih sheet lain atau gunakan tombol Unduh Template Excel (${targetProg}).`;
-      prevWrap.innerHTML = `<div class="center text-muted" style="padding:18px;font-size:12px;">Pastikan tabel memiliki baris judul kolom seperti <strong>Nama Course</strong>, <strong>Pendanaan</strong>, <strong>Tarif Honor</strong>, <strong>Lama</strong>, <strong>Peserta</strong>, <strong>Harga Diajukan</strong>, dan <strong>Direct Cost</strong>.</div>`;
+      prevWrap.innerHTML = `<div class="center text-muted" style="padding:18px;font-size:12px;">Pastikan tabel memiliki baris judul kolom seperti <strong>Nama Course</strong>, <strong>Nama Dosen</strong>, <strong>F/S</strong>, <strong>Pendanaan</strong>, <strong>Tarif Honor</strong>, <strong>Lama</strong>, <strong>Peserta</strong>, <strong>Harga Diajukan</strong>, dan <strong>Direct Cost</strong>.</div>`;
       return;
     }
 
@@ -2957,6 +4887,8 @@
           <td class="mono">${fmtInt.format(pkg.peserta)} org</td>
           <td class="mono">${rp(pkg.proposedPrice)}</td>
           <td class="left">${esc(c.name)}</td>
+          <td class="left">${esc(c.lecturer || '—')}</td>
+          <td class="left">${esc(c.faculty || '—')}</td>
           <td class="center"><span class="badge ${c.funding === 'fs' ? 'badge-ok' : 'badge-neutral'}">${c.funding.toUpperCase()}</span></td>
           <td class="left">${esc(sc.label)}</td>
           <td class="mono">${rp(c.tarif)}</td>
@@ -2967,7 +4899,7 @@
         </tr>`;
       })).join('');
       prevWrap.innerHTML = `<table class="fin-table"><thead><tr>
-        <th class="left">Paket NDP</th><th>Peserta</th><th>Harga Paket</th><th class="left">Nama Course</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th>Tarif</th><th>Lama</th><th>Direct Cost</th><th class="center">PPh 21 Honor</th><th class="center">PPh 21 Pencipta</th>
+        <th class="left">Paket NDP</th><th>Peserta</th><th>Harga Paket</th><th class="left">Nama Course</th><th class="left">Nama Dosen</th><th class="left">F/S</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th>Tarif</th><th>Lama</th><th>Direct Cost</th><th class="center">PPh 21 Honor</th><th class="center">PPh 21 Pencipta</th>
       </tr></thead><tbody>${rowsHtml}</tbody></table>`;
     } else {
       const pauiC = res.courses.filter(c => c.funding === 'paui').length;
@@ -2979,6 +4911,8 @@
         return `<tr>
           <td class="center mono text-muted">${i + 1}</td>
           <td class="left" style="font-weight:600;">${esc(c.name)}</td>
+          <td class="left">${esc(c.lecturer || '—')}</td>
+          <td class="left">${esc(c.faculty || '—')}</td>
           <td class="center"><span class="badge ${c.funding === 'fs' ? 'badge-ok' : 'badge-neutral'}">${c.funding.toUpperCase()}</span></td>
           <td class="left">${esc(sc.label)}</td>
           <td class="center">${esc(c.group)}</td>
@@ -2992,7 +4926,7 @@
         </tr>`;
       }).join('');
       prevWrap.innerHTML = `<table class="fin-table"><thead><tr>
-        <th class="center">No</th><th class="left">Nama Course</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th class="center">Status</th><th>Tarif</th><th>Lama</th><th>Peserta</th><th>Harga Diajukan</th><th>Direct Cost</th><th class="center">PPh 21 Honor</th><th class="center">PPh 21 Pencipta</th>
+        <th class="center">No</th><th class="left">Nama Course</th><th class="left">Nama Dosen</th><th class="left">F/S</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th class="center">Status</th><th>Tarif</th><th>Lama</th><th>Peserta</th><th>Harga Diajukan</th><th>Direct Cost</th><th class="center">PPh 21 Honor</th><th class="center">PPh 21 Pencipta</th>
       </tr></thead><tbody>${rowsHtml}</tbody></table>`;
     }
   }
@@ -3002,14 +4936,20 @@
     try {
       const sheets = await parseSpreadsheetFile(file);
       if (!sheets.length) throw new Error('File Excel kosong atau tidak memiliki sheet data');
-      const targetProg = document.getElementById('imp-target-program').value;
       const calc = computeAll(state);
+      const matchedSheetProgs = new Set(sheets.map(sh => guessProgramFromSheetName(sh.name)).filter(Boolean));
+      if (sheets.length > 1 && matchedSheetProgs.size >= 2) {
+        document.getElementById('imp-target-program').value = 'AUTO';
+        document.getElementById('imp-mode').value = 'replace';
+      }
+      const targetProg = document.getElementById('imp-target-program').value;
+      const probeProg = targetProg === 'AUTO' ? state.activeProgram : targetProg;
       // Pick best sheet: match program code first, else sheet with most detected rows
       let bestIdx = 0;
       let bestScore = -1;
       sheets.forEach((sh, idx) => {
-        const probe = extractProgramImport(sh.rows, targetProg, calc);
-        const nameMatch = sh.name.toLowerCase().includes(targetProg.toLowerCase()) ? 1000 : 0;
+        const probe = extractProgramImport(sh.rows, probeProg, calc);
+        const nameMatch = sh.name.toLowerCase().includes(probeProg.toLowerCase()) ? 1000 : 0;
         const score = probe.totalCourses > 0 ? (probe.totalCourses + nameMatch) : -1;
         if (score > bestScore) { bestScore = score; bestIdx = idx; }
       });
@@ -3032,6 +4972,35 @@
     if (!res || res.totalCourses === 0) return;
     const targetProg = document.getElementById('imp-target-program').value;
     const mode = document.getElementById('imp-mode').value;
+
+    if (targetProg === 'AUTO' && res.kind === 'auto') {
+      if (res.byProgram.PREU.courses.length) {
+        const bk = state.programs.PREU;
+        if (mode === 'replace') bk.courses = res.byProgram.PREU.courses.map((c, idx) => ({ ...c, no: idx + 1 }));
+        else { let n = nextCourseNumber(bk); res.byProgram.PREU.courses.forEach(c => bk.courses.push({ ...c, no: n++ })); }
+      }
+      if (res.byProgram.NDP.packages.length) {
+        const bk = state.programs.NDP;
+        if (mode === 'replace') bk.packages = res.byProgram.NDP.packages;
+        else bk.packages.push(...res.byProgram.NDP.packages);
+      }
+      if (res.byProgram.OOC.courses.length) {
+        const bk = state.programs.OOC;
+        if (mode === 'replace') bk.courses = res.byProgram.OOC.courses.map((c, idx) => ({ ...c, no: idx + 1 }));
+        else { let n = nextCourseNumber(bk); res.byProgram.OOC.courses.forEach(c => bk.courses.push({ ...c, no: n++ })); }
+      }
+      if (res.matchedPrograms.length && !res.matchedPrograms.includes(state.activeProgram)) {
+        state.activeProgram = res.matchedPrograms[0];
+      }
+      state.courseFilter = 'all';
+      state.courseSearch = '';
+      saveState();
+      closeImportExcelModal();
+      renderProgramFull(computeAll(state));
+      showToast(`Import otomatis selesai: ${res.totalCourses} course dimasukkan ke ${res.matchedPrograms.join(', ')}`);
+      return;
+    }
+
     const bucket = state.programs[targetProg];
 
     if (targetProg === 'NDP' && res.kind === 'packages') {
@@ -3173,6 +5142,10 @@
       const schemeKey = document.getElementById('qa-scheme').value;
       const scheme = COURSE_SCHEMES[schemeKey] || COURSE_SCHEMES.kredit_il;
       const nameRaw = document.getElementById('qa-name').value.trim();
+      const lectEl = document.getElementById('qa-lecturer');
+      const lecturerRaw = lectEl ? lectEl.value.trim() : '';
+      const facEl = document.getElementById('qa-faculty');
+      const facultyRaw = facEl ? facEl.value.trim() : '';
       const newCourse = {
         id: state.activeProgram.toLowerCase() + '_' + Date.now(),
         no: nextCourseNumber(bucket),
@@ -3180,11 +5153,14 @@
         scheme: schemeKey,
         group: document.getElementById('qa-status').value,
         name: nameRaw || `${state.activeProgram} Course Baru`,
+        lecturer: lecturerRaw,
+        faculty: facultyRaw,
         tarif: scheme.defaultTarif,
         peserta: Math.max(0, num(document.getElementById('qa-peserta').value)),
         duration: Math.max(0, num(document.getElementById('qa-duration').value)),
         proposedPrice: Math.max(0, num(document.getElementById('qa-proposed-price').value)),
         directCost: Math.max(0, num(document.getElementById('qa-direct-cost').value)),
+        honorPph21Rate: 5,
         pph21Rate: 5
       };
       bucket.courses.push(newCourse);
@@ -3192,6 +5168,8 @@
       state.courseSearch = '';
       saveState();
       document.getElementById('qa-name').value = '';
+      if (lectEl) lectEl.value = '';
+      if (facEl) facEl.value = '';
       renderProgramFull(computeAll(state));
       showToast(`Course ditambahkan ke ${state.activeProgram} (${funding.toUpperCase()})`);
       return;
@@ -3271,11 +5249,14 @@
         scheme: scheme.code,
         group: 'Baru',
         name: `${state.activeProgram} Course Baru`,
+        lecturer: '',
+        faculty: '',
         tarif: scheme.defaultTarif,
         peserta: 30,
         duration: meta.defaultDuration,
         proposedPrice: 250000,
         directCost: defaultDc,
+        honorPph21Rate: 5,
         pph21Rate: 5
       });
       state.courseFilter = 'all';
@@ -3438,9 +5419,9 @@
         proposedPrice: 1500000,
         allocationMode: 'duration',
         courses: [
-          { id: `${id}_c1`, no: 1, funding: 'paui', scheme: 'kredit_il', group: 'Baru', name: 'Course 1 (Pendanaan PAUI)', tarif: 500000, duration: 2, directCost: dcPaui, pph21Rate: 5 },
-          { id: `${id}_c2`, no: 2, funding: 'paui', scheme: 'kredit_il', group: 'Baru', name: 'Course 2 (Pendanaan PAUI)', tarif: 500000, duration: 2, directCost: dcPaui, pph21Rate: 5 },
-          { id: `${id}_c3`, no: 3, funding: 'fs',   scheme: 'kredit_il', group: 'Baru', name: 'Course 3 (Pendanaan F/S)',  tarif: 500000, duration: 2, directCost: dcFs,   pph21Rate: 5 }
+          { id: `${id}_c1`, no: 1, funding: 'paui', scheme: 'kredit_il', group: 'Baru', name: 'Course 1 (Pendanaan PAUI)', lecturer: '', faculty: '', tarif: 500000, duration: 2, directCost: dcPaui, honorPph21Rate: 5, pph21Rate: 5 },
+          { id: `${id}_c2`, no: 2, funding: 'paui', scheme: 'kredit_il', group: 'Baru', name: 'Course 2 (Pendanaan PAUI)', lecturer: '', faculty: '', tarif: 500000, duration: 2, directCost: dcPaui, honorPph21Rate: 5, pph21Rate: 5 },
+          { id: `${id}_c3`, no: 3, funding: 'fs',   scheme: 'kredit_il', group: 'Baru', name: 'Course 3 (Pendanaan F/S)',  lecturer: '', faculty: '', tarif: 500000, duration: 2, directCost: dcFs,   honorPph21Rate: 5, pph21Rate: 5 }
         ]
       });
       saveState();
@@ -3471,9 +5452,12 @@
           scheme: 'kredit_il',
           group: 'Baru',
           name: `Course ${pkg.courses.length + 1}`,
+          lecturer: '',
+          faculty: '',
           tarif: 500000,
           duration: 2,
           directCost: dcPaui,
+          honorPph21Rate: 5,
           pph21Rate: 5
         });
         saveState();
@@ -3719,7 +5703,7 @@
       const c = pkg && pkg.courses[Number(t.dataset.idx)];
       if (c) {
         const f = t.dataset.field;
-        c[f] = f === 'name' ? t.value : Math.max(0, num(t.value));
+        c[f] = (f === 'name' || f === 'lecturer' || f === 'faculty') ? t.value : Math.max(0, num(t.value));
         saveState();
         updateProgramComputedCells(computeAll(state));
       }
@@ -3748,7 +5732,7 @@
       const c = bucket.courses[idx];
       if (c) {
         const field = t.dataset.field;
-        c[field] = field === 'name' ? t.value : num(t.value);
+        c[field] = (field === 'name' || field === 'lecturer' || field === 'faculty') ? t.value : num(t.value);
         saveState();
         updateProgramComputedCells(computeAll(state));
       }
@@ -3916,7 +5900,8 @@
       return;
     }
     if (e.target.closest('#btn-download-excel-template')) {
-      downloadExcelTemplate(document.getElementById('imp-target-program').value);
+      const tp = document.getElementById('imp-target-program').value;
+      downloadExcelTemplate(tp === 'AUTO' ? state.activeProgram : tp);
       return;
     }
     if (e.target.closest('#btn-confirm-import-excel')) {

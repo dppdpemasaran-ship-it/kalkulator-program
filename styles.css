@@ -798,7 +798,7 @@ table.fin-table {
   font-size: 12px;
 }
 
-table.fin-table.wide { min-width: 2600px; }
+table.fin-table.wide { min-width: 2900px; }
 table.fin-table.medium { min-width: 760px; }
 .cell-input.w-pph { width: 68px; min-width: 68px; text-align: center; cursor: pointer; }
 .cell-input.w-fund { width: 152px; min-width: 152px; text-align: left; cursor: pointer; font-weight: 600; }
@@ -907,6 +907,8 @@ table.fin-table tfoot td {
 }
 
 .cell-input.w-name { min-width: 235px; }
+.cell-input.w-lecturer { min-width: 165px; }
+.cell-input.w-fs { min-width: 104px; }
 .cell-input.w-scheme { min-width: 168px; }
 .cell-input.w-tipe { min-width: 78px; }
 .cell-input.w-money { min-width: 94px; }

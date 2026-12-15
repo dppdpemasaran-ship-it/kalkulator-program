@@ -6,7 +6,7 @@
   <title>Kalkulator Perhitungan Program (PREU, NDP, OOC) &amp; Unit Cost</title>
   <meta name="description" content="Aplikasi web siap pakai untuk perhitungan honor dosen non-rutin, direct cost, pembulatan harga + PPN 11%, dan bagi hasil untuk program PREU, NDP, dan OOC." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230f4c5c'/%3E%3Ctext x='18' y='23' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='14'%3EUI%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261215" />
 </head>
 <body>
 
@@ -153,9 +153,17 @@
           <button id="btn-close-add-form" type="button" class="btn">Tutup</button>
         </div>
         <div class="add-form-grid">
-          <div class="form-field span-2">
+          <div class="form-field">
             <label for="qa-name">Nama Course / Mata Kuliah</label>
             <input id="qa-name" type="text" class="form-control" placeholder="Contoh: Pengantar Analisis Data" />
+          </div>
+          <div class="form-field">
+            <label for="qa-lecturer">Nama Dosen</label>
+            <input id="qa-lecturer" type="text" class="form-control" placeholder="Contoh: Dr. Budi Santoso" />
+          </div>
+          <div class="form-field">
+            <label for="qa-faculty">F/S (Fakultas / Sekolah)</label>
+            <input id="qa-faculty" type="text" class="form-control" placeholder="Contoh: FT / FEB / FK" />
           </div>
           <div class="form-field">
             <label for="qa-funding">Skema Pendanaan</label>
@@ -172,7 +180,7 @@
             </select>
           </div>
 
-          <div class="form-field span-2">
+          <div class="form-field">
             <label for="qa-scheme">Jenis Program &amp; Tarif Honor Non-Rutin Dosen</label>
             <select id="qa-scheme" class="form-control">
               <option value="kredit_il">Kredit — Instructor-Led (Rp 500.000 / SKS)</option>
@@ -268,7 +276,7 @@
       <!-- Filter & Rounding Toolbar -->
       <div class="toolbar no-print">
         <div class="toolbar-group">
-          <input id="course-search" type="search" class="search-input" placeholder="Cari nama course..." aria-label="Cari course" />
+          <input id="course-search" type="search" class="search-input" placeholder="Cari nama course / dosen / F/S..." aria-label="Cari course, dosen, atau F/S" />
           <button type="button" class="filter-pill active" data-filter="all">Semua</button>
           <button type="button" class="filter-pill" data-filter="paui">PAUI</button>
           <button type="button" class="filter-pill" data-filter="fs">F/S</button>
@@ -328,6 +336,8 @@
               <tr>
                 <th class="center" style="width:40px;">No</th>
                 <th class="left" style="min-width:230px;">Nama Course</th>
+                <th class="left" style="min-width:175px;">Nama Dosen</th>
+                <th class="left" style="width:116px;">F/S</th>
                 <th class="left" style="width:162px;">Pendanaan</th>
                 <th class="left" style="width:170px;">Jenis &amp; Skema Tarif</th>
                 <th class="left" style="width:82px;">Status</th>
@@ -737,6 +747,7 @@
         <div class="form-field">
           <label for="imp-target-program">Program Tujuan</label>
           <select id="imp-target-program" class="form-control">
+            <option value="AUTO">Otomatis Semua Sheet (PREU / NDP / OOC)</option>
             <option value="PREU">PREU — Pre-University</option>
             <option value="NDP">NDP — Non-Degree Program (Paket Multi-Course)</option>
             <option value="OOC">OOC — Open Online Course</option>
@@ -761,7 +772,7 @@
 
       <div id="imp-dropzone" class="import-dropzone" tabindex="0" role="button" aria-label="Pilih atau seret file Excel">
         <div id="imp-dropzone-title" class="import-dropzone-title">Klik untuk pilih file Excel (.xlsx / .xls / .csv) atau seret ke sini</div>
-        <div id="imp-dropzone-sub" class="import-dropzone-sub">Otomatis mendeteksi kolom: Nama Course, Pendanaan (PAUI/F/S), Skema Tarif, Status, Tarif, Lama, Peserta, Harga Diajukan, Direct Cost, Tarif PPh 21</div>
+        <div id="imp-dropzone-sub" class="import-dropzone-sub">Otomatis mendeteksi kolom: Nama Course, Nama Dosen, F/S, Pendanaan (PAUI/F/S), Skema Tarif, Status, Tarif, Lama, Peserta, Harga Diajukan, Direct Cost, Tarif PPh 21 (Honor &amp; Pencipta)</div>
         <input id="input-import-excel" type="file" accept=".xlsx,.xls,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="display:none;" />
       </div>
 
@@ -796,7 +807,7 @@
       </div>
 
       <div class="import-modal-foot">
-        <span class="text-muted" style="font-size:11px;">Tip: File asli seperti <code>HITUNG_PREU.xlsx</code> maupun hasil ekspor kalkulator dapat langsung diimport.</span>
+        <span class="text-muted" style="font-size:11px;">Tip: File multi-sheet seperti <code>Data_Import_Kalkulator_Program.xlsx</code> akan otomatis mengisi semua program terkait sekaligus.</span>
         <div class="toolbar-group">
           <button id="btn-cancel-import-excel" type="button" class="btn">Batal</button>
           <button id="btn-confirm-import-excel" type="button" class="btn btn-primary" disabled>
@@ -810,6 +821,6 @@
   <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261215"></script>
 </body>
 </html>
