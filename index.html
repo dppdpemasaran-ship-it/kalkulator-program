@@ -340,6 +340,8 @@
                 <th style="width:96px;">PPN 11%</th>
                 <th style="width:120px;">Direct Cost (Rp)</th>
                 <th style="width:112px;">Honor Dosen</th>
+                <th class="center" style="width:76px;">Tarif PPh 21</th>
+                <th style="width:124px;">PPh 21 (perkiraan)</th>
                 <th style="width:120px;">Netto</th>
                 <th class="center" style="width:80px;">BEP</th>
                 <th style="width:112px;">UI</th>
@@ -437,7 +439,11 @@
               <span id="rekap-creator-fs" class="mono" style="font-size:14px;font-weight:700;">Rp 0</span>
             </div>
             <div class="rekap-stat">
-              <span style="font-size:12px;color:var(--text-secondary);">Total PPh 21 (perkiraan)</span>
+              <span style="font-size:12px;color:var(--text-secondary);">Total PPh 21 Honor Dosen (perkiraan)</span>
+              <span id="rekap-honor-pph21" class="mono" style="font-size:14px;font-weight:700;">Rp 0</span>
+            </div>
+            <div class="rekap-stat">
+              <span style="font-size:12px;color:var(--text-secondary);">Total PPh 21 Pencipta (perkiraan)</span>
               <span id="rekap-pph21" class="mono" style="font-size:14px;font-weight:700;">Rp 0</span>
             </div>
             <div class="rekap-stat">
@@ -745,8 +751,11 @@
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-        <span class="text-muted" style="font-size:12px;">Belum punya format rapi? Unduh template Excel siap isi sesuai program tujuan:</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <div>
+          <div class="text-muted" style="font-size:12px;">Unduh template Excel yang kolomnya sudah disesuaikan dengan tabel program tujuan:</div>
+          <div id="imp-template-cols-hint" class="text-muted" style="font-size:11px;margin-top:2px;"></div>
+        </div>
         <button id="btn-download-excel-template" type="button" class="btn">Unduh Template Excel (<span id="imp-template-prog">PREU</span>)</button>
       </div>
 

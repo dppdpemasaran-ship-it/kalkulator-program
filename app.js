@@ -309,6 +309,8 @@
     const omzet = peserta * hargaCourse;
     const baseHonor = tarif * duration;
     const honor = omzet < baseHonor ? -baseHonor : baseHonor;
+    const honorPph21Rate = c.honorPph21Rate !== undefined && c.honorPph21Rate !== null ? num(c.honorPph21Rate) : 5;
+    const honorPph21 = honor > 0 ? honor * (honorPph21Rate / 100) : 0;
     const netto = honor < 0 ? (omzet - directCost - ppn) : (omzet - directCost - ppn - honor);
 
     const rUI = num(split.ui) / 100;
@@ -333,6 +335,8 @@
       omzet,
       baseHonor,
       honor,
+      honorPph21Rate,
+      honorPph21,
       netto,
       ui,
       creator,
@@ -353,6 +357,7 @@
         omzet: acc.omzet + r.omzet,
         ppn: acc.ppn + r.ppn,
         honor: acc.honor + r.honor,
+        honorPph21: acc.honorPph21 + r.honorPph21,
         netto: acc.netto + r.netto,
         ui: acc.ui + r.ui,
         creator: acc.creator + r.creator,
@@ -360,7 +365,7 @@
         creatorNet: acc.creatorNet + r.creatorNet,
         fs: acc.fs + r.fs
       }),
-      { peserta: 0, directCost: 0, omzet: 0, ppn: 0, honor: 0, netto: 0, ui: 0, creator: 0, pph21: 0, creatorNet: 0, fs: 0 }
+      { peserta: 0, directCost: 0, omzet: 0, ppn: 0, honor: 0, honorPph21: 0, netto: 0, ui: 0, creator: 0, pph21: 0, creatorNet: 0, fs: 0 }
     );
 
     const rawCourses = Array.isArray(bucket.courses)
@@ -393,6 +398,7 @@
       rekapHonor = positiveHonorAll;
     }
 
+    const rekapHonorPph21 = totals.honorPph21;
     const rekapUI = totals.ui;
     const rekapCreator = totals.creator;
     const rekapPph21 = totals.pph21;
@@ -415,6 +421,7 @@
       totalCourses: allCourses.length,
       rekap: {
         honor: rekapHonor,
+        honorPph21: rekapHonorPph21,
         positiveHonorAll,
         ui: rekapUI,
         creator: rekapCreator,
@@ -439,6 +446,7 @@
         ppn: acc.ppn + r.ppn,
         baseHonor: acc.baseHonor + r.baseHonor,
         honor: acc.honor + r.honor,
+        honorPph21: acc.honorPph21 + r.honorPph21,
         netto: acc.netto + r.netto,
         ui: acc.ui + r.ui,
         creator: acc.creator + r.creator,
@@ -446,7 +454,7 @@
         creatorNet: acc.creatorNet + r.creatorNet,
         fs: acc.fs + r.fs
       }),
-      { peserta: 0, directCost: 0, omzet: 0, ppn: 0, baseHonor: 0, honor: 0, netto: 0, ui: 0, creator: 0, pph21: 0, creatorNet: 0, fs: 0 }
+      { peserta: 0, directCost: 0, omzet: 0, ppn: 0, baseHonor: 0, honor: 0, honorPph21: 0, netto: 0, ui: 0, creator: 0, pph21: 0, creatorNet: 0, fs: 0 }
     );
 
     const packages = rawPackages.map((pkg, pkgIdx) => {
@@ -474,6 +482,8 @@
         const ppn = ppnPackage * share;
         const baseHonor = tarif * duration;
         const honor = omzet < baseHonor ? -baseHonor : baseHonor;
+        const honorPph21Rate = c.honorPph21Rate !== undefined && c.honorPph21Rate !== null ? num(c.honorPph21Rate) : 5;
+        const honorPph21 = honor > 0 ? honor * (honorPph21Rate / 100) : 0;
         const netto = honor < 0 ? (omzet - directCost - ppn) : (omzet - directCost - ppn - honor);
 
         const ui = netto * (num(split.ui) / 100);
@@ -501,6 +511,8 @@
           directCost,
           baseHonor,
           honor,
+          honorPph21Rate,
+          honorPph21,
           netto,
           ui,
           creator,
@@ -551,6 +563,7 @@
 
     const positiveHonorAll = allRows.filter(r => r.honor > 0).reduce((s, r) => s + r.honor, 0);
     const rekapHonor = positiveHonorAll;
+    const rekapHonorPph21 = pauiTotals.honorPph21 + fsTotals.honorPph21;
     const rekapUI = pauiTotals.ui + fsTotals.ui;
     const rekapCreator = pauiTotals.creator + fsTotals.creator;
     const rekapPph21 = pauiTotals.pph21 + fsTotals.pph21;
@@ -574,6 +587,7 @@
       totalPackages: packages.length,
       rekap: {
         honor: rekapHonor,
+        honorPph21: rekapHonorPph21,
         positiveHonorAll,
         ui: rekapUI,
         creator: rekapCreator,
@@ -937,7 +951,7 @@
 
   function buildProgramRowsHTML(rows, bucket) {
     if (!rows.length) {
-      return `<tr><td colspan="23" class="center text-muted" style="padding:22px;">Belum ada course untuk program <strong>${state.activeProgram}</strong>. Klik <strong>+ Tambah Baris</strong> atau <strong>+ Hitung &amp; Tambah Course Baru</strong> di atas.</td></tr>`;
+      return `<tr><td colspan="25" class="center text-muted" style="padding:22px;">Belum ada course untuk program <strong>${state.activeProgram}</strong>. Klik <strong>+ Tambah Baris</strong> atau <strong>+ Hitung &amp; Tambah Course Baru</strong> di atas.</td></tr>`;
     }
 
     const filtered = rows
@@ -945,7 +959,7 @@
       .filter(item => matchesCourseFilter(item.r));
 
     if (!filtered.length) {
-      return `<tr><td colspan="23" class="center text-muted" style="padding:18px;">Tidak ada course yang cocok dengan filter pencarian.</td></tr>`;
+      return `<tr><td colspan="25" class="center text-muted" style="padding:18px;">Tidak ada course yang cocok dengan filter pencarian.</td></tr>`;
     }
 
     const spP = bucket.splits.paui;
@@ -955,6 +969,10 @@
     filtered.forEach(({ r, originalIdx }) => {
       const schemeOpts = Object.values(COURSE_SCHEMES).map(sc =>
         `<option value="${sc.code}" ${r.scheme === sc.code ? 'selected' : ''}>${sc.label}</option>`
+      ).join('');
+
+      const honorPphOpts = PPH21_RATES.map(rate =>
+        `<option value="${rate}" ${num(r.honorPph21Rate) === rate ? 'selected' : ''}>${rate}%</option>`
       ).join('');
 
       const pphOpts = PPH21_RATES.map(rate =>
@@ -1021,12 +1039,19 @@
               data-dc-input="${r.id}" />
           </td>
           <td class="mono ${r.honor < 0 ? 'text-danger' : ''}" data-cell="${r.id}-honor">${rp(r.honor)}</td>
+          <td class="center">
+            <select class="cell-input w-pph" aria-label="Tarif PPh 21 Honor Dosen"
+              data-action="course-honor-pph21" data-idx="${originalIdx}">
+              ${honorPphOpts}
+            </select>
+          </td>
+          <td class="mono" data-cell="${r.id}-honorPph21">${rp(r.honorPph21)}</td>
           <td class="mono ${r.netto < 0 ? 'text-danger' : ''}" style="font-weight:600;" data-cell="${r.id}-netto">${rp(r.netto)}</td>
           <td class="center" data-cell="${r.id}-bep">${renderBepBadge(r)}</td>
           <td class="mono" title="UI ${r.split.ui}%" data-cell="${r.id}-ui">${rp(r.ui)}</td>
           <td class="mono" title="Pencipta ${r.split.creator}%" data-cell="${r.id}-creator">${rp(r.creator)}</td>
           <td class="center">
-            <select class="cell-input w-pph" aria-label="Tarif PPh 21"
+            <select class="cell-input w-pph" aria-label="Tarif PPh 21 Pencipta"
               data-action="course-pph21" data-idx="${originalIdx}">
               ${pphOpts}
             </select>
@@ -1056,6 +1081,8 @@
         <td class="mono text-muted">${rp(totals.ppn)}</td>
         <td class="mono">${rp(totals.directCost)}</td>
         <td class="mono ${totals.honor < 0 ? 'text-danger' : ''}">${rp(totals.honor)}</td>
+        <td></td>
+        <td class="mono">${rp(totals.honorPph21)}</td>
         <td class="mono ${totals.netto < 0 ? 'text-danger' : ''}">${rp(totals.netto)}</td>
         <td></td>
         <td class="mono">${rp(totals.ui)}</td>
@@ -1101,6 +1128,8 @@
         <td class="mono text-muted">${rp(t.ppn)}</td>
         <td class="mono">${rp(t.directCost)}</td>
         <td class="mono ${t.honor < 0 ? 'text-danger' : ''}">${rp(t.honor)}</td>
+        <td></td>
+        <td class="mono">${rp(t.honorPph21)}</td>
         <td class="mono ${t.netto < 0 ? 'text-danger' : ''}">${rp(t.netto)}</td>
         <td class="mono">${rp(t.ui)}</td>
         <td class="mono">${rp(t.creator)}</td>
@@ -1148,6 +1177,9 @@
       const rowsHTML = pkg.rows.map((r, cIdx) => {
         const schemeOpts = Object.values(COURSE_SCHEMES).map(sc =>
           `<option value="${sc.code}" ${r.scheme === sc.code ? 'selected' : ''}>${sc.label}</option>`
+        ).join('');
+        const honorPphOpts = PPH21_RATES.map(rate =>
+          `<option value="${rate}" ${num(r.honorPph21Rate) === rate ? 'selected' : ''}>${rate}%</option>`
         ).join('');
         const pphOpts = PPH21_RATES.map(rate =>
           `<option value="${rate}" ${num(r.pph21Rate) === rate ? 'selected' : ''}>${rate}%</option>`
@@ -1202,11 +1234,18 @@
                 data-ndp-dc="${pkg.id}-${r.id}" />
             </td>
             <td class="mono ${r.honor < 0 ? 'text-danger' : ''}" data-ndp-cell="${r.id}-honor">${rp(r.honor)}</td>
+            <td class="center">
+              <select class="cell-input w-pph" aria-label="Tarif PPh 21 Honor Dosen"
+                data-action="ndp-course-honor-pph21" data-pkg="${pkgIdx}" data-idx="${cIdx}">
+                ${honorPphOpts}
+              </select>
+            </td>
+            <td class="mono" data-ndp-cell="${r.id}-honorPph21">${rp(r.honorPph21)}</td>
             <td class="mono ${r.netto < 0 ? 'text-danger' : ''}" style="font-weight:600;" data-ndp-cell="${r.id}-netto">${rp(r.netto)}</td>
             <td class="mono" title="UI ${sp.ui}%" data-ndp-cell="${r.id}-ui">${rp(r.ui)}</td>
             <td class="mono" title="Pencipta ${sp.creator}%" data-ndp-cell="${r.id}-creator">${rp(r.creator)}</td>
             <td class="center">
-              <select class="cell-input w-pph" aria-label="Tarif PPh 21"
+              <select class="cell-input w-pph" aria-label="Tarif PPh 21 Pencipta"
                 data-action="ndp-course-pph21" data-pkg="${pkgIdx}" data-idx="${cIdx}">
                 ${pphOpts}
               </select>
@@ -1271,6 +1310,8 @@
                   <th style="width:96px;">Alokasi PPN</th>
                   <th style="width:120px;">Direct Cost (Rp)</th>
                   <th style="width:112px;">Honor Dosen</th>
+                  <th class="center" style="width:76px;">Tarif PPh 21</th>
+                  <th style="width:124px;">PPh 21 (perkiraan)</th>
                   <th style="width:120px;">Netto</th>
                   <th style="width:112px;">UI</th>
                   <th style="width:136px;">Pencipta<span class="th-sub">*belum dikurangi PPh 21</span></th>
@@ -1281,7 +1322,7 @@
                   <th class="center no-print" style="width:36px;"></th>
                 </tr>
               </thead>
-              <tbody>${rowsHTML || `<tr><td colspan="20" class="center text-muted" style="padding:18px;">Belum ada course di paket ini. Klik <strong>+ Tambah Course</strong>.</td></tr>`}</tbody>
+              <tbody>${rowsHTML || `<tr><td colspan="22" class="center text-muted" style="padding:18px;">Belum ada course di paket ini. Klik <strong>+ Tambah Course</strong>.</td></tr>`}</tbody>
               <tfoot data-ndp-pkg-foot="${pkg.id}">${renderNdpPackageFootHTML(pkg)}</tfoot>
             </table>
           </div>
@@ -1327,6 +1368,7 @@
         set('omzet', rp(r.omzet));
         set('ppn', rp(r.ppn));
         set('honor', rp(r.honor), r.honor < 0);
+        set('honorPph21', rp(r.honorPph21));
         set('netto', rp(r.netto), r.netto < 0);
         set('ui', rp(r.ui));
         set('creator', rp(r.creator));
@@ -1397,6 +1439,7 @@
         }
         set('omzet', rp(r.omzet));
         set('honor', rp(r.honor), r.honor < 0);
+        set('honorPph21', rp(r.honorPph21));
         set('netto', rp(r.netto), r.netto < 0);
         set('ui', rp(r.ui));
         set('creator', rp(r.creator));
@@ -1419,6 +1462,8 @@
     document.getElementById('rekap-total').textContent = rp(rk.total);
     document.getElementById('rekap-payable').textContent = rp(rk.payable);
     document.getElementById('rekap-creator-fs').textContent = rp(rk.creatorPlusFS);
+    const honorPphEl = document.getElementById('rekap-honor-pph21');
+    if (honorPphEl) honorPphEl.textContent = rp(rk.honorPph21);
     const pphEl = document.getElementById('rekap-pph21');
     if (pphEl) pphEl.textContent = rp(rk.pph21);
     const crNetEl = document.getElementById('rekap-creator-net');
@@ -1893,15 +1938,15 @@
         ]));
         rows.push(xlsRow([
           'No', 'Nama Course', 'Pendanaan', 'Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Porsi (%)',
-          'Alokasi Omzet', 'Alokasi PPN', 'Direct Cost (Rp)', 'Honor Dosen', 'Netto',
-          'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21', 'PPh 21 (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'
+          'Alokasi Omzet', 'Alokasi PPN', 'Direct Cost (Rp)', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto',
+          'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'
         ].map(h => xlsCell(h, 'Header'))));
         pkg.rows.forEach((r, idx) => {
           rows.push(xlsRow([
             xlsCell(idx + 1), xlsCell(r.name), xlsCell(r.funding.toUpperCase()), xlsCell(r.schemeMeta.label), xlsCell(r.group),
             xlsCell(r.tarif, 'Money'), xlsCell(r.schemeMeta.unit), xlsCell(r.duration), xlsCell(`${(r.share * 100).toFixed(1)}%`),
             xlsCell(Math.round(r.omzet), 'Money'), xlsCell(Math.round(r.ppn), 'Money'), xlsCell(Math.round(r.directCost), 'Money'),
-            xlsCell(Math.round(r.honor), 'Money'), xlsCell(Math.round(r.netto), 'Money'),
+            xlsCell(Math.round(r.honor), 'Money'), xlsCell(`${r.honorPph21Rate}%`), xlsCell(Math.round(r.honorPph21), 'Money'), xlsCell(Math.round(r.netto), 'Money'),
             xlsCell(Math.round(r.ui), 'Money'), xlsCell(Math.round(r.creator), 'Money'),
             xlsCell(`${r.pph21Rate}%`), xlsCell(Math.round(r.pph21), 'Money'), xlsCell(Math.round(r.creatorNet), 'Money'), xlsCell(Math.round(r.fs), 'Money')
           ]));
@@ -1909,7 +1954,7 @@
         rows.push(xlsRow([
           xlsCell(`Total Paket (${pkg.peserta} org)`, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell('100%', 'Bold'),
           xlsCell(Math.round(pkg.totals.omzet), 'MoneyBold'), xlsCell(Math.round(pkg.totals.ppn), 'MoneyBold'), xlsCell(Math.round(pkg.totals.directCost), 'MoneyBold'),
-          xlsCell(Math.round(pkg.totals.honor), 'MoneyBold'), xlsCell(Math.round(pkg.totals.netto), 'MoneyBold'),
+          xlsCell(Math.round(pkg.totals.honor), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(pkg.totals.honorPph21), 'MoneyBold'), xlsCell(Math.round(pkg.totals.netto), 'MoneyBold'),
           xlsCell(Math.round(pkg.totals.ui), 'MoneyBold'), xlsCell(Math.round(pkg.totals.creator), 'MoneyBold'), xlsCell(''),
           xlsCell(Math.round(pkg.totals.pph21), 'MoneyBold'), xlsCell(Math.round(pkg.totals.creatorNet), 'MoneyBold'), xlsCell(Math.round(pkg.totals.fs), 'MoneyBold')
         ]));
@@ -1917,9 +1962,10 @@
       rows.push(xlsRow([]));
       rows.push(xlsRow([xlsCell(`Rekapitulasi ${pm.code}`, 'Title')]));
       rows.push(xlsRow([xlsCell('Honor Dosen'), xlsCell(Math.round(progCalc.rekap.honor), 'Money')]));
+      rows.push(xlsRow([xlsCell('Total PPh 21 Honor Dosen (perkiraan)'), xlsCell(Math.round(progCalc.rekap.honorPph21), 'Money')]));
       rows.push(xlsRow([xlsCell('Bagi Hasil UI'), xlsCell(Math.round(progCalc.rekap.ui), 'Money')]));
       rows.push(xlsRow([xlsCell('Bagi Hasil Pencipta (*belum dikurangi PPh 21)'), xlsCell(Math.round(progCalc.rekap.creator), 'Money')]));
-      rows.push(xlsRow([xlsCell('Total PPh 21 (perkiraan)'), xlsCell(Math.round(progCalc.rekap.pph21), 'Money')]));
+      rows.push(xlsRow([xlsCell('Total PPh 21 Pencipta (perkiraan)'), xlsCell(Math.round(progCalc.rekap.pph21), 'Money')]));
       rows.push(xlsRow([xlsCell('Total Pendapatan Pencipta (perkiraan)'), xlsCell(Math.round(progCalc.rekap.creatorNet), 'Money')]));
       rows.push(xlsRow([xlsCell('Bagi Hasil F/S'), xlsCell(Math.round(progCalc.rekap.fs), 'Money')]));
       rows.push(xlsRow([xlsCell('Total Distribusi', 'Bold'), xlsCell(Math.round(progCalc.rekap.total), 'MoneyBold')]));
@@ -1927,38 +1973,34 @@
       return `<Worksheet ss:Name="${pm.code}"><Table>${rows.join('')}</Table></Worksheet>`;
     }
 
-    const headers = (sp) => [
-      'No', 'Status', 'Skema Tarif', 'Nama Course', 'Tarif Honor', 'Satuan', 'Peserta', 'Lama',
-      'Harga Diajukan', 'PPN 11%', 'Harga Course (Bulat)', 'Direct Cost (Rp)',
-      'Omzet', 'Honor Dosen', 'Netto', 'BEP Peserta', `UI (${sp.ui}%)`, `Pencipta (${sp.creator}%) (*belum dikurangi PPh 21)`, 'Tarif PPh 21', 'PPh 21 (perkiraan)', 'Pendapatan Pencipta (perkiraan)', `F/S (${sp.fs}%)`
+    const headers = () => [
+      'No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Peserta',
+      'Harga Diajukan', 'Harga Course', 'Omzet', 'PPN 11%', 'Direct Cost (Rp)',
+      'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'BEP', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'
     ].map(h => xlsCell(h, 'Header'));
 
     const mapRows = (rows) => rows.map(r => xlsRow([
-      xlsCell(r.no), xlsCell(r.group), xlsCell(r.schemeMeta.label), xlsCell(r.name),
-      xlsCell(r.tarif, 'Money'), xlsCell(r.schemeMeta.unit), xlsCell(r.peserta), xlsCell(r.duration),
-      xlsCell(r.proposedPrice, 'Money'), xlsCell(r.ppn, 'Money'), xlsCell(r.hargaCourse, 'Money'),
-      xlsCell(Math.round(r.directCost), 'Money'), xlsCell(Math.round(r.omzet), 'Money'),
-      xlsCell(Math.round(r.honor), 'Money'), xlsCell(Math.round(r.netto), 'Money'),
+      xlsCell(r.no), xlsCell(r.name), xlsCell(r.funding.toUpperCase()), xlsCell(r.schemeMeta.label), xlsCell(r.group),
+      xlsCell(r.tarif, 'Money'), xlsCell(r.schemeMeta.unit), xlsCell(r.duration), xlsCell(r.peserta),
+      xlsCell(r.proposedPrice, 'Money'), xlsCell(r.hargaCourse, 'Money'), xlsCell(Math.round(r.omzet), 'Money'), xlsCell(r.ppn, 'Money'),
+      xlsCell(Math.round(r.directCost), 'Money'),
+      xlsCell(Math.round(r.honor), 'Money'), xlsCell(`${r.honorPph21Rate}%`), xlsCell(Math.round(r.honorPph21), 'Money'), xlsCell(Math.round(r.netto), 'Money'),
       xlsCell(r.bepPeserta), xlsCell(Math.round(r.ui), 'Money'), xlsCell(Math.round(r.creator), 'Money'),
       xlsCell(`${r.pph21Rate}%`), xlsCell(Math.round(r.pph21), 'Money'), xlsCell(Math.round(r.creatorNet), 'Money'), xlsCell(Math.round(r.fs), 'Money')
     ]));
 
     const rows = [
-      xlsRow([xlsCell(`${pm.fullName} — 1. Pendanaan PAUI`, 'Title')]),
-      xlsRow(headers(bucket.splits.paui)),
-      ...mapRows(progCalc.paui.rows),
-      xlsRow([xlsCell('Total PAUI', 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(progCalc.paui.totals.peserta, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(Math.round(progCalc.paui.totals.directCost), 'MoneyBold'), xlsCell(Math.round(progCalc.paui.totals.omzet), 'MoneyBold'), xlsCell(Math.round(progCalc.paui.totals.honor), 'MoneyBold'), xlsCell(Math.round(progCalc.paui.totals.netto), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.paui.totals.ui), 'MoneyBold'), xlsCell(Math.round(progCalc.paui.totals.creator), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.paui.totals.pph21), 'MoneyBold'), xlsCell(Math.round(progCalc.paui.totals.creatorNet), 'MoneyBold'), xlsCell(Math.round(progCalc.paui.totals.fs), 'MoneyBold')]),
-      xlsRow([]),
-      xlsRow([xlsCell(`${pm.fullName} — 2. Pendanaan F/S`, 'Title')]),
-      xlsRow(headers(bucket.splits.fs)),
-      ...mapRows(progCalc.fs.rows),
-      xlsRow([xlsCell('Total F/S', 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(progCalc.fs.totals.peserta, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(Math.round(progCalc.fs.totals.directCost), 'MoneyBold'), xlsCell(Math.round(progCalc.fs.totals.omzet), 'MoneyBold'), xlsCell(Math.round(progCalc.fs.totals.honor), 'MoneyBold'), xlsCell(Math.round(progCalc.fs.totals.netto), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.fs.totals.ui), 'MoneyBold'), xlsCell(Math.round(progCalc.fs.totals.creator), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.fs.totals.pph21), 'MoneyBold'), xlsCell(Math.round(progCalc.fs.totals.creatorNet), 'MoneyBold'), xlsCell(Math.round(progCalc.fs.totals.fs), 'MoneyBold')]),
+      xlsRow([xlsCell(`${pm.fullName} — Tabel Perhitungan Course (PAUI & F/S)`, 'Title')]),
+      xlsRow(headers()),
+      ...mapRows(progCalc.rows),
+      xlsRow([xlsCell(`Total ${pm.code}`, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(''), xlsCell(progCalc.totals.peserta, 'Bold'), xlsCell(''), xlsCell(''), xlsCell(Math.round(progCalc.totals.omzet), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.ppn), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.directCost), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.honor), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.honorPph21), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.netto), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.ui), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.creator), 'MoneyBold'), xlsCell(''), xlsCell(Math.round(progCalc.totals.pph21), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.creatorNet), 'MoneyBold'), xlsCell(Math.round(progCalc.totals.fs), 'MoneyBold')]),
       xlsRow([]),
       xlsRow([xlsCell(`Rekapitulasi ${pm.code}`, 'Title')]),
       xlsRow([xlsCell('Honor Dosen'), xlsCell(Math.round(progCalc.rekap.honor), 'Money')]),
+      xlsRow([xlsCell('Total PPh 21 Honor Dosen (perkiraan)'), xlsCell(Math.round(progCalc.rekap.honorPph21), 'Money')]),
       xlsRow([xlsCell('Bagi Hasil UI'), xlsCell(Math.round(progCalc.rekap.ui), 'Money')]),
       xlsRow([xlsCell('Bagi Hasil Pencipta (*belum dikurangi PPh 21)'), xlsCell(Math.round(progCalc.rekap.creator), 'Money')]),
-      xlsRow([xlsCell('Total PPh 21 (perkiraan)'), xlsCell(Math.round(progCalc.rekap.pph21), 'Money')]),
+      xlsRow([xlsCell('Total PPh 21 Pencipta (perkiraan)'), xlsCell(Math.round(progCalc.rekap.pph21), 'Money')]),
       xlsRow([xlsCell('Total Pendapatan Pencipta (perkiraan)'), xlsCell(Math.round(progCalc.rekap.creatorNet), 'Money')]),
       xlsRow([xlsCell('Bagi Hasil F/S'), xlsCell(Math.round(progCalc.rekap.fs), 'Money')]),
       xlsRow([xlsCell('Total Distribusi', 'Bold'), xlsCell(Math.round(progCalc.rekap.total), 'MoneyBold')]),
@@ -2058,14 +2100,14 @@
     const calc = computeAll(state);
     const progCalc = calc.programs[state.activeProgram];
     if (progCalc.isPackageMode) {
-      const header = ['Program', 'Paket NDP', 'Peserta Paket', 'Harga Paket', 'No', 'Pendanaan', 'Skema Tarif', 'Status', 'Nama Course', 'Tarif Honor', 'Satuan', 'Lama', 'Porsi (%)', 'Alokasi Omzet', 'Alokasi PPN', 'Direct Cost', 'Honor Dosen', 'Netto', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21', 'PPh 21 (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
+      const header = ['Program', 'Nama Paket NDP', 'Peserta Paket', 'Harga Paket', 'No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Porsi (%)', 'Alokasi Omzet', 'Alokasi PPN', 'Direct Cost', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
       const lines = [header.join(',')];
       progCalc.packages.forEach(pkg => pkg.rows.forEach((r, idx) => {
         lines.push([
-          'NDP', `"${String(pkg.name).replace(/"/g, '""')}"`, pkg.peserta, pkg.hargaPaket, idx + 1, r.funding.toUpperCase(),
-          `"${r.schemeMeta.label}"`, r.group, `"${String(r.name).replace(/"/g, '""')}"`, r.tarif, r.schemeMeta.unit, r.duration,
+          'NDP', `"${String(pkg.name).replace(/"/g, '""')}"`, pkg.peserta, pkg.hargaPaket, idx + 1, `"${String(r.name).replace(/"/g, '""')}"`, r.funding.toUpperCase(),
+          `"${r.schemeMeta.label}"`, r.group, r.tarif, r.schemeMeta.unit, r.duration,
           `${(r.share * 100).toFixed(1)}%`, Math.round(r.omzet), Math.round(r.ppn), Math.round(r.directCost),
-          Math.round(r.honor), Math.round(r.netto), Math.round(r.ui), Math.round(r.creator), `${r.pph21Rate}%`,
+          Math.round(r.honor), `${r.honorPph21Rate}%`, Math.round(r.honorPph21), Math.round(r.netto), Math.round(r.ui), Math.round(r.creator), `${r.pph21Rate}%`,
           Math.round(r.pph21), Math.round(r.creatorNet), Math.round(r.fs)
         ].join(','));
       }));
@@ -2073,18 +2115,16 @@
       showToast('File CSV program NDP berhasil diunduh');
       return;
     }
-    const header = ['Program', 'Pendanaan', 'No', 'Status', 'Skema Tarif', 'Nama Course', 'Tarif Honor', 'Satuan', 'Peserta', 'Lama', 'Harga Diajukan', 'PPN 11%', 'Harga Course', 'Direct Cost', 'Omzet', 'Honor Dosen', 'Netto', 'BEP', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21', 'PPh 21 (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
+    const header = ['Program', 'No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Satuan', 'Lama', 'Peserta', 'Harga Diajukan', 'Harga Course', 'Omzet', 'PPN 11%', 'Direct Cost', 'Honor Dosen', 'Tarif PPh 21 (Honor)', 'PPh 21 Honor (perkiraan)', 'Netto', 'BEP', 'UI', 'Pencipta (*belum dikurangi PPh 21)', 'Tarif PPh 21 (Pencipta)', 'PPh 21 Pencipta (perkiraan)', 'Pendapatan Pencipta (perkiraan)', 'F/S'];
     const lines = [header.join(',')];
-    const pushRows = (src, rows) => rows.forEach(r => {
+    progCalc.rows.forEach(r => {
       lines.push([
-        state.activeProgram, src, r.no, r.group, `"${r.schemeMeta.label}"`, `"${String(r.name).replace(/"/g, '""')}"`,
-        r.tarif, r.schemeMeta.unit, r.peserta, r.duration, r.proposedPrice, r.ppn, r.hargaCourse,
-        Math.round(r.directCost), Math.round(r.omzet), Math.round(r.honor), Math.round(r.netto),
+        state.activeProgram, r.no, `"${String(r.name).replace(/"/g, '""')}"`, r.funding.toUpperCase(), `"${r.schemeMeta.label}"`, r.group,
+        r.tarif, r.schemeMeta.unit, r.duration, r.peserta, r.proposedPrice, r.hargaCourse, Math.round(r.omzet), r.ppn,
+        Math.round(r.directCost), Math.round(r.honor), `${r.honorPph21Rate}%`, Math.round(r.honorPph21), Math.round(r.netto),
         r.bepPeserta, Math.round(r.ui), Math.round(r.creator), `${r.pph21Rate}%`, Math.round(r.pph21), Math.round(r.creatorNet), Math.round(r.fs)
       ].join(','));
     });
-    pushRows('PAUI', progCalc.paui.rows);
-    pushRows('F/S', progCalc.fs.rows);
     downloadFile(`hasil_${state.activeProgram.toLowerCase()}.csv`, '\uFEFF' + lines.join('\n'), 'text/csv;charset=utf-8;');
     showToast(`File CSV program ${state.activeProgram} berhasil diunduh`);
   }
@@ -2252,22 +2292,22 @@
     let rows;
     if (progId === 'NDP') {
       rows = [
-        ['Nama Paket NDP', 'Peserta Paket', 'Harga Diajukan Paket', 'Alokasi', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Direct Cost', 'Tarif PPh 21'],
-        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 'Course 1 (Pendanaan PAUI)', 'PAUI', 'Kredit - Instructor-Led', 'Baru', 500000, 2, dcPaui, 5],
-        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 'Course 2 (Pendanaan PAUI)', 'PAUI', 'Kredit - Instructor-Led', 'Baru', 500000, 2, dcPaui, 5],
-        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 'Course 3 (Pendanaan F/S)', 'F/S', 'Kredit - Instructor-Led', 'Baru', 500000, 2, dcFs, 5]
+        ['Nama Paket NDP', 'Peserta Paket', 'Harga Diajukan Paket', 'Alokasi', 'No', 'Nama Course dalam Paket NDP', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
+        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 1, 'Course 1 (Pendanaan PAUI)', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcPaui, 5, 5],
+        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 2, 'Course 2 (Pendanaan PAUI)', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcPaui, 5, 5],
+        ['NDP Judul XX', 30, 1500000, 'Proporsional Lama', 3, 'Course 3 (Pendanaan F/S)', 'F/S', 'Kredit — Instructor-Led', 'Baru', 500000, 2, dcFs, 5, 5]
       ];
     } else if (progId === 'OOC') {
       rows = [
-        ['Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost', 'Tarif PPh 21'],
-        ['OOC Pengantar Literasi Digital', 'PAUI', 'Non-Kredit - Self-Paced', 'Baru', 5556, 10, 60, 150000, dcPaui, 5],
-        ['OOC Komunikasi Profesional', 'F/S', 'Non-Kredit - Instructor-Led', 'Rerun', 11111, 12, 40, 200000, dcFs, 5]
+        ['No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
+        [1, 'OOC Pengantar Literasi Digital', 'PAUI', 'Non-Kredit — Self-Paced', 'Baru', 5556, 10, 60, 150000, dcPaui, 5, 5],
+        [2, 'OOC Komunikasi Profesional', 'F/S', 'Non-Kredit — Instructor-Led', 'Rerun', 11111, 12, 40, 200000, dcFs, 5, 5]
       ];
     } else {
       rows = [
-        ['Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost', 'Tarif PPh 21'],
-        ['Pre-University Ilmu Bumi', 'PAUI', 'Kredit - Instructor-Led', 'Baru', 500000, 2, 45, 250000, dcPaui, 5],
-        ['Pre-University Biologi Umum', 'F/S', 'Kredit - Instructor-Led', 'Rerun', 500000, 2, 78, 200000, dcFs, 5]
+        ['No', 'Nama Course', 'Pendanaan', 'Jenis & Skema Tarif', 'Status', 'Tarif Honor', 'Lama', 'Peserta', 'Harga Diajukan', 'Direct Cost (Rp)', 'Tarif PPh 21 (Honor)', 'Tarif PPh 21 (Pencipta)'],
+        [1, 'Pre-University 2026 Ilmu Bumi', 'PAUI', 'Kredit — Instructor-Led', 'Baru', 500000, 2, 45, 250000, dcPaui, 5, 5],
+        [2, 'Pre-University 2026 Biologi Umum', 'F/S', 'Kredit — Instructor-Led', 'Rerun', 500000, 2, 78, 200000, dcFs, 5, 5]
       ];
     }
     const blob = buildXlsxBlob(`Template ${progId}`, rows);
@@ -2573,6 +2613,7 @@
 
   function detectHeaderRowMap(row) {
     const map = {};
+    const genericPphCols = [];
     let hits = 0;
     row.forEach((cell, idx) => {
       const h = normHeader(cell);
@@ -2595,8 +2636,16 @@
       if (map.status === undefined && (h === 'status' || h === 'tipe' || h.includes('baru/rerun') || h.includes('status course'))) {
         map.status = idx; hits++; return;
       }
-      if (map.pph21 === undefined && (h.includes('tarif pph') || h === 'pph 21' || h === 'pph21' || h === 'pajak')) {
-        map.pph21 = idx; hits++; return;
+      if (!h.includes('perkiraan') && !h.includes('pendapatan') && !h.includes('belum dikurangi')) {
+        if (map.honorPph21 === undefined && (h.includes('pph') && h.includes('honor'))) {
+          map.honorPph21 = idx; hits++; return;
+        }
+        if (map.pph21 === undefined && (h.includes('pph') && h.includes('pencipta'))) {
+          map.pph21 = idx; hits++; return;
+        }
+        if (h.includes('tarif pph') || h === 'pph 21' || h === 'pph21' || h === 'pajak') {
+          genericPphCols.push(idx); hits++; return;
+        }
       }
       if (map.tarif === undefined && (h.includes('tarif') || h.includes('honor/sks') || h.includes('honor per')) && !h.includes('pph') && !h.includes('skema')) {
         map.tarif = idx; hits++; return;
@@ -2623,6 +2672,13 @@
         map.directCost = idx; hits++; return;
       }
     });
+    if (genericPphCols.length >= 2) {
+      if (map.honorPph21 === undefined) map.honorPph21 = genericPphCols[0];
+      if (map.pph21 === undefined) map.pph21 = genericPphCols[1];
+    } else if (genericPphCols.length === 1) {
+      if (map.pph21 === undefined) map.pph21 = genericPphCols[0];
+      else if (map.honorPph21 === undefined) map.honorPph21 = genericPphCols[0];
+    }
     if (map.name !== undefined && hits >= 2) return map;
     return null;
   }
@@ -2741,6 +2797,7 @@
       const duration = durationRaw > 0 ? durationRaw : meta.defaultDuration;
       const peserta = Math.max(0, Math.round(pesertaRaw));
       const directCost = dcRaw > 0 ? Math.round(dcRaw) : (funding === 'fs' ? dcFs : dcPaui);
+      const honorPph21Rate = colMap.honorPph21 !== undefined ? normalizePphRate(row[colMap.honorPph21]) : 5;
       const pph21Rate = colMap.pph21 !== undefined ? normalizePphRate(row[colMap.pph21]) : 5;
 
       const pkgName = colMap.pkgName !== undefined ? String(row[colMap.pkgName] ?? '').trim() : '';
@@ -2759,6 +2816,7 @@
         peserta,
         proposedPrice,
         directCost,
+        honorPph21Rate,
         pph21Rate
       });
     }
@@ -2791,6 +2849,7 @@
           tarif: it.tarif,
           duration: it.duration,
           directCost: it.directCost,
+          honorPph21Rate: it.honorPph21Rate,
           pph21Rate: it.pph21Rate
         });
       });
@@ -2810,6 +2869,7 @@
       duration: it.duration,
       proposedPrice: it.proposedPrice > 0 ? it.proposedPrice : 250000,
       directCost: it.directCost,
+      honorPph21Rate: it.honorPph21Rate,
       pph21Rate: it.pph21Rate
     }));
     return { kind: 'courses', courses, totalCourses: courses.length };
@@ -2822,6 +2882,12 @@
     const targetProg = document.getElementById('imp-target-program').value;
     document.getElementById('imp-template-prog').textContent = targetProg;
     document.getElementById('imp-confirm-prog').textContent = targetProg;
+    const hintEl = document.getElementById('imp-template-cols-hint');
+    if (hintEl) {
+      hintEl.textContent = targetProg === 'NDP'
+        ? 'Kolom NDP: Nama Paket NDP · Peserta Paket · Harga Diajukan Paket · Alokasi · No · Nama Course · Pendanaan · Jenis & Skema Tarif · Status · Tarif Honor · Lama · Direct Cost (Rp) · Tarif PPh 21 (Honor) · Tarif PPh 21 (Pencipta)'
+        : `Kolom ${targetProg}: No · Nama Course · Pendanaan · Jenis & Skema Tarif · Status · Tarif Honor · Lama · Peserta · Harga Diajukan · Direct Cost (Rp) · Tarif PPh 21 (Honor) · Tarif PPh 21 (Pencipta)`;
+    }
   }
 
   function openImportExcelModal() {
@@ -2830,7 +2896,7 @@
     document.getElementById('imp-mode').value = 'append';
     document.getElementById('input-import-excel').value = '';
     document.getElementById('imp-dropzone-title').textContent = 'Klik untuk pilih file Excel (.xlsx / .xls / .csv) atau seret ke sini';
-    document.getElementById('imp-dropzone-sub').textContent = 'Otomatis mendeteksi kolom: Nama Course, Pendanaan (PAUI/F/S), Skema Tarif, Status, Tarif, Lama, Peserta, Harga Diajukan, Direct Cost, Tarif PPh 21';
+    document.getElementById('imp-dropzone-sub').textContent = 'Otomatis mendeteksi kolom: Nama Course, Pendanaan (PAUI/F/S), Skema Tarif, Status, Tarif, Lama, Peserta, Harga Diajukan, Direct Cost, Tarif PPh 21 (Honor & Pencipta)';
     document.getElementById('imp-sheet-bar').style.display = 'none';
     document.getElementById('imp-ndp-fallback').style.display = 'none';
     document.getElementById('imp-preview-area').style.display = 'none';
@@ -2896,11 +2962,12 @@
           <td class="mono">${rp(c.tarif)}</td>
           <td class="mono">${c.duration} ${sc.unit}</td>
           <td class="mono">${rp(c.directCost)}</td>
+          <td class="center mono">${c.honorPph21Rate}%</td>
           <td class="center mono">${c.pph21Rate}%</td>
         </tr>`;
       })).join('');
       prevWrap.innerHTML = `<table class="fin-table"><thead><tr>
-        <th class="left">Paket NDP</th><th>Peserta</th><th>Harga Paket</th><th class="left">Nama Course</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th>Tarif</th><th>Lama</th><th>Direct Cost</th><th class="center">PPh 21</th>
+        <th class="left">Paket NDP</th><th>Peserta</th><th>Harga Paket</th><th class="left">Nama Course</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th>Tarif</th><th>Lama</th><th>Direct Cost</th><th class="center">PPh 21 Honor</th><th class="center">PPh 21 Pencipta</th>
       </tr></thead><tbody>${rowsHtml}</tbody></table>`;
     } else {
       const pauiC = res.courses.filter(c => c.funding === 'paui').length;
@@ -2920,11 +2987,12 @@
           <td class="mono">${fmtInt.format(c.peserta)}</td>
           <td class="mono">${rp(c.proposedPrice)}</td>
           <td class="mono">${rp(c.directCost)}</td>
+          <td class="center mono">${c.honorPph21Rate}%</td>
           <td class="center mono">${c.pph21Rate}%</td>
         </tr>`;
       }).join('');
       prevWrap.innerHTML = `<table class="fin-table"><thead><tr>
-        <th class="center">No</th><th class="left">Nama Course</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th class="center">Status</th><th>Tarif</th><th>Lama</th><th>Peserta</th><th>Harga Diajukan</th><th>Direct Cost</th><th class="center">PPh 21</th>
+        <th class="center">No</th><th class="left">Nama Course</th><th class="center">Pendanaan</th><th class="left">Skema Tarif</th><th class="center">Status</th><th>Tarif</th><th>Lama</th><th>Peserta</th><th>Harga Diajukan</th><th>Direct Cost</th><th class="center">PPh 21 Honor</th><th class="center">PPh 21 Pencipta</th>
       </tr></thead><tbody>${rowsHtml}</tbody></table>`;
     }
   }
@@ -3478,6 +3546,16 @@
       if (c) { c.group = t.value; saveState(); }
       return;
     }
+    if (t.dataset.action === 'ndp-course-honor-pph21') {
+      const pkg = state.programs.NDP.packages[Number(t.dataset.pkg)];
+      const c = pkg && pkg.courses[Number(t.dataset.idx)];
+      if (c) {
+        c.honorPph21Rate = num(t.value);
+        saveState();
+        updateProgramComputedCells(computeAll(state));
+      }
+      return;
+    }
     if (t.dataset.action === 'ndp-course-pph21') {
       const pkg = state.programs.NDP.packages[Number(t.dataset.pkg)];
       const c = pkg && pkg.courses[Number(t.dataset.idx)];
@@ -3555,6 +3633,17 @@
         if (tarifInput) tarifInput.value = sc.defaultTarif;
         updateProgramComputedCells(computeAll(state));
         showToast(`Tarif otomatis diatur ke ${rp(sc.defaultTarif)} / ${sc.unit}`);
+      }
+      return;
+    }
+
+    if (t.dataset.action === 'course-honor-pph21') {
+      const bucket = getActiveBucket();
+      const c = bucket.courses[Number(t.dataset.idx)];
+      if (c) {
+        c.honorPph21Rate = num(t.value);
+        saveState();
+        updateProgramComputedCells(computeAll(state));
       }
       return;
     }

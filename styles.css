@@ -798,7 +798,7 @@ table.fin-table {
   font-size: 12px;
 }
 
-table.fin-table.wide { min-width: 2380px; }
+table.fin-table.wide { min-width: 2600px; }
 table.fin-table.medium { min-width: 760px; }
 .cell-input.w-pph { width: 68px; min-width: 68px; text-align: center; cursor: pointer; }
 .cell-input.w-fund { width: 152px; min-width: 152px; text-align: left; cursor: pointer; font-weight: 600; }
